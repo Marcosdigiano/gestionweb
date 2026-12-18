@@ -1908,7 +1908,7 @@
               ${projects.length ? `<div class="table-wrap"><table><thead><tr><th>OBRA</th><th>ESTADO</th><th>MANO DE OBRA</th><th>COBRADO</th><th>SALDO</th><th>ACCIONES</th></tr></thead><tbody>${projects.map((project) => {
                 const projectBudgets = savedBudgets.filter((budget) => budget.clientId === client.id && budget.projectId === project.id);
                 const budgetLinks = projectBudgets.length
-                  ? projectBudgets.map((budget) => `<button class="text-link" type="button" data-open-client-budget="${safe(budget.id)}">Nº ${safe(budget.number || "Sin número")} · ${safe(budget.date ? fmtDate(budget.date) : "Sin fecha")} · ${fmtMoney(Number(budget.total) || 0)}</button>`).join("")
+                  ? projectBudgets.map((budget) => `<button class="text-link" type="button" data-download-client-budget="${safe(budget.id)}" aria-label="Guardar PDF del presupuesto número ${safe(budget.number || "Sin número")}">PDF Nº ${safe(budget.number || "Sin número")} · ${safe(budget.date ? fmtDate(budget.date) : "Sin fecha")} · ${fmtMoney(Number(budget.total) || 0)}</button>`).join("")
                   : `<span class="card-hint">Sin presupuestos guardados</span>`;
                 return `<tr><td><div class="table-main">${safe(project.name)}</div><div class="client-budget-list">${budgetLinks}<button class="text-link" type="button" data-new-client-budget="${safe(client.id)}" data-budget-project="${safe(project.id)}">＋ Nuevo presupuesto</button></div></td><td>${statusBadge(project.status)}</td><td class="amount">${fmtMoney(project.budget)}</td><td class="amount">${fmtMoney(project.paid)}</td><td class="amount">${project.status === "Presupuestada" ? "No aprobado" : fmtMoney(balance(project))}</td><td><div class="table-actions"><button class="text-link" type="button" data-project-files="${safe(project.id)}">Archivos (${project.attachments?.length || 0})</button><button class="text-link" type="button" data-edit="${safe(project.id)}">Editar</button><button class="text-link btn-danger" type="button" data-delete="${safe(project.id)}">Eliminar</button></div></td></tr>`;
               }).join("")}</tbody></table></div>` : `<div class="card-hint">Todavía no hay obras vinculadas a este cliente.</div>`}
@@ -2095,7 +2095,7 @@
         persist();
         setPage("client-budget");
       }
-      function saveClientBudgetToClient() {
+      async function saveClientBudgetToClient() {
         const clientId = content.querySelector("#client-budget-client")?.value || "";
         const projectId = content.querySelector("#client-budget-project")?.value || "";
         const client = state.clients.find((item) => item.id === clientId);
@@ -2113,23 +2113,56 @@
         const budgetId = draft.savedBudgetId || crypto.randomUUID();
         const { savedBudgetId, ...budgetData } = draft;
         const record = { ...budgetData, id: budgetId, clientId, projectId };
+        const file = clientBudgetPdfFile(content.querySelector(".client-budget-sheet"));
         const existingIndex = state.documents.clientBudgets.findIndex((budget) => budget.id === budgetId);
         if (existingIndex >= 0) state.documents.clientBudgets[existingIndex] = record;
         else state.documents.clientBudgets.push(record);
         state.documents.clientBudget = { ...draft, clientId, projectId, savedBudgetId: budgetId };
         persist();
         render();
-        notify(existingIndex >= 0 ? "Presupuesto actualizado en la ficha del cliente." : "Presupuesto guardado en la ficha del cliente y su obra.");
+        const saveMessage = existingIndex >= 0
+          ? "Presupuesto actualizado en la ficha del cliente."
+          : "Presupuesto guardado en la ficha del cliente y su obra.";
+        try {
+          const saveMethod = await saveClientBudgetPdfFile(file);
+          notify(`${saveMessage} ${saveMethod === "picked" ? "PDF guardado en la ubicación elegida." : "PDF descargado."}`);
+        } catch (error) {
+          if (error.name === "AbortError") {
+            notify(`${saveMessage} Se canceló la selección de ubicación del PDF.`);
+            return;
+          }
+          console.error("No se pudo guardar el PDF del presupuesto:", error);
+          notify(`${saveMessage} No se pudo guardar el PDF. Inténtalo nuevamente.`);
+        }
       }
-      function openClientBudget(budgetId) {
+      async function saveSavedClientBudgetPdf(budgetId) {
         const record = state.documents.clientBudgets.find((budget) => budget.id === budgetId);
         if (!record) {
           notify("No se encontró el presupuesto guardado.");
           return;
         }
         const { id, ...budget } = record;
+        const previousDraft = state.documents.clientBudget;
         state.documents.clientBudget = { ...budget, savedBudgetId: id };
-        setPage("client-budget");
+        const temporary = document.createElement("div");
+        temporary.hidden = true;
+        let file;
+        try {
+          temporary.innerHTML = clientBudgetPage();
+          document.body.append(temporary);
+          file = clientBudgetPdfFile(temporary.querySelector(".client-budget-sheet"));
+        } finally {
+          temporary.remove();
+          state.documents.clientBudget = previousDraft;
+        }
+        try {
+          const saveMethod = await saveClientBudgetPdfFile(file);
+          notify(saveMethod === "picked" ? "PDF del presupuesto guardado en la ubicación elegida." : "PDF del presupuesto descargado.");
+        } catch (error) {
+          if (error.name === "AbortError") return;
+          console.error("No se pudo guardar el PDF del presupuesto:", error);
+          notify("No se pudo guardar el PDF del presupuesto. Inténtalo nuevamente.");
+        }
       }
       function clientBudgetPage() {
         const draft = state.documents.clientBudget || {};
@@ -2154,7 +2187,7 @@
         }).join("");
         return `${heading("Documentos", "Presupuesto cliente", "Completa, calcula e imprime el presupuesto para tu cliente.")}
           <section class="card client-budget-assignment" aria-label="Asignar presupuesto a cliente y obra">
-            <div class="card-head"><div><h2 class="card-title">Guardar en cliente y obra</h2><div class="card-hint">El presupuesto aparecerá en la ficha del cliente, dentro de la obra elegida.</div></div></div>
+            <div class="card-head"><div><h2 class="card-title">Guardar en cliente y obra</h2><div class="card-hint">El presupuesto aparecerá en la ficha del cliente, dentro de la obra elegida, y podrás guardar una copia PDF.</div></div></div>
             <div class="client-budget-assignment-fields">
               <label for="client-budget-client">Cliente
                 <select class="select" id="client-budget-client"><option value="">Selecciona un cliente...</option>${clients.map((client) =>
@@ -2997,7 +3030,7 @@
 
         const number = sheet.querySelector("#presupuestoNum").value;
         const customer = sheet.querySelector("#senores").value;
-        const editor = document.querySelector("#budget-detail-text");
+        const editor = sheet.parentElement.querySelector("#budget-detail-text");
         const detailPages = [];
         const startDetailPage = (continuation = false) => {
           const commands = ["0 G", "0.7 w", pdfText("Bambino Construcciones", 42, 795, 17, true)];
@@ -3156,6 +3189,26 @@
         link.click();
         link.remove();
         window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      function clientBudgetPdfFile(sheet) {
+        const number = pdfSafeText(sheet.querySelector("#presupuestoNum").value).replace(/\s+/g, "-") || "presupuesto";
+        const customer = pdfSafeText(sheet.querySelector("#senores").value).replace(/[^a-z0-9-]+/gi, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+        const customerPart = customer ? `-${customer}` : "";
+        return new File([buildClientBudgetPdf(sheet)], `Presupuesto-${number}${customerPart}.pdf`, { type: "application/pdf" });
+      }
+      async function saveClientBudgetPdfFile(file) {
+        if (typeof window.showSaveFilePicker !== "function") {
+          downloadClientBudgetPdf(file);
+          return "downloaded";
+        }
+        const handle = await window.showSaveFilePicker({
+          suggestedName: file.name,
+          types: [{ description: "Archivo PDF", accept: { "application/pdf": [".pdf"] } }]
+        });
+        const writable = await handle.createWritable();
+        await writable.write(file);
+        await writable.close();
+        return "picked";
       }
       async function shareClientBudgetPdf() {
         const sheet = document.querySelector(".client-budget-sheet");
@@ -3769,11 +3822,17 @@
           return;
         }
         if (target.hasAttribute("data-save-client-budget")) {
-          saveClientBudgetToClient();
+          saveClientBudgetToClient().catch((error) => {
+            console.error("No se pudo preparar el PDF del presupuesto:", error);
+            notify("No se pudo guardar el presupuesto o preparar su PDF.");
+          });
           return;
         }
-        if (target.hasAttribute("data-open-client-budget")) {
-          openClientBudget(target.dataset.openClientBudget);
+        if (target.hasAttribute("data-download-client-budget")) {
+          saveSavedClientBudgetPdf(target.dataset.downloadClientBudget).catch((error) => {
+            console.error("No se pudo preparar el PDF del presupuesto:", error);
+            notify("No se pudo preparar el PDF del presupuesto. Inténtalo nuevamente.");
+          });
           return;
         }
         if (target.hasAttribute("data-new-client-budget")) {
