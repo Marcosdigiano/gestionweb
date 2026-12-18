@@ -140,6 +140,7 @@
     h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(26px, 3vw, 35px); font-weight: 500; letter-spacing: -.025em; }
     .subheading { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
     .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .client-metrics { grid-template-columns: repeat(5, minmax(0, 1fr)); }
     .metric, .card { border: 1px solid var(--line); border-radius: 13px; background: var(--paper); box-shadow: var(--shadow); }
     .metric { min-height: 124px; padding: 18px; }
     .metric-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 11px; }
@@ -170,6 +171,7 @@
     .status::before { width: 5px; height: 5px; border-radius: 50%; background: currentColor; content: ""; }
     .status-active { color: #32704d; background: #eaf4ed; }
     .status-planned { color: #90632c; background: #faf2e5; }
+    .status-proposal { color: #805c75; background: #f5eefa; }
     .status-paused { color: #68716a; background: #eff1ef; }
     .status-done { color: #66706a; background: #f0f2f0; }
     .goal { margin-top: 17px; }
@@ -210,6 +212,7 @@
     .calendar-num.today { color: #fff; background: var(--green); }
     .calendar-event { overflow: hidden; margin-top: 5px; padding: 4px 5px; border-radius: 4px; color: var(--green-dark); background: #eaf2ec; font-size: 9px; text-overflow: ellipsis; white-space: nowrap; }
     .calendar-event.planned { color: #815c2d; background: #faf2e5; }
+    .calendar-event.proposal { color: #805c75; background: #f5eefa; }
     .stats-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 15px; }
     .stat-big { margin: 14px 0 5px; font-size: 28px; font-weight: 700; letter-spacing: -.04em; }
     .bar-chart { display: flex; height: 190px; align-items: end; gap: 12px; padding: 18px 4px 0; }
@@ -224,6 +227,7 @@
     .note-delete { position: absolute; top: 9px; right: 9px; width: 25px; height: 25px; border: 0; border-radius: 6px; color: #8d938d; background: transparent; }
     .note-delete:hover { color: var(--red); background: var(--red-pale); }
     .finance-summary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-bottom: 15px; }
+    .budgets-summary { grid-template-columns: repeat(4,minmax(0,1fr)); }
     .materials-summary { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-bottom: 15px; }
     .inventory-metrics { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; margin-bottom: 15px; }
     .stock-actions { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -234,6 +238,36 @@
     .finance-box strong { display: block; margin-top: 8px; font-size: 20px; }
     .client-list { display: grid; gap: 14px; }
     .client-card { overflow: hidden; border: 1px solid var(--line); border-radius: 11px; background: #fff; }
+    .provider-list { display: grid; gap: 12px; }
+    .provider-card .card-head { align-items: flex-start; }
+    .provider-details { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 7px 16px; }
+    .provider-detail { color: var(--muted); font-size: 10px; line-height: 1.5; overflow-wrap: anywhere; }
+    .provider-detail strong { color: var(--ink); font-weight: 650; }
+    .provider-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+    #employee-dialog { width: min(700px, calc(100vw - 28px)); }
+    .employee-list { display: grid; gap: 14px; }
+    .employee-card { display: grid; gap: 15px; }
+    .employee-card-head { display: flex; align-items: flex-start; gap: 13px; }
+    .employee-avatar { position: relative; display: grid; width: 58px; height: 58px; flex: 0 0 58px; place-items: center; overflow: hidden; border-radius: 50%; color: var(--green-dark); background: var(--green-pale); font-size: 22px; font-weight: 700; }
+    .employee-avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .employee-info { min-width: 0; flex: 1; }
+    .employee-name { font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
+    .employee-meta { margin-top: 5px; color: var(--muted); font-size: 10px; line-height: 1.6; overflow-wrap: anywhere; }
+    .employee-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px; }
+    .employee-badge { display: inline-block; margin-top: 6px; padding: 3px 7px; border-radius: 20px; font-size: 9px; font-weight: 650; }
+    .employee-badge.active { color: #236a42; background: #e8f4ec; }
+    .employee-badge.inactive { color: #6c706c; background: #eef0ed; }
+    .employee-totals { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+    .employee-total { padding: 11px; border-radius: 8px; background: #f8f7f5; }
+    .employee-total span { color: var(--muted); font-size: 9px; }
+    .employee-total strong { display: block; margin-top: 5px; font-size: 13px; }
+    .employee-history-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+    .employee-history-panel { min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 9px; }
+    .employee-history-panel h3 { margin: 0 0 8px; font-size: 11px; }
+    .employee-history-panel td { padding: 8px 6px; }
+    .employee-photo-picker { display: flex; min-height: 60px; align-items: center; gap: 10px; }
+    .employee-photo-picker img { width: 58px; height: 58px; border-radius: 50%; object-fit: cover; }
+    .employee-photo-picker span { color: var(--muted); font-size: 10px; }
     .client-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; padding: 17px; }
     .client-identity { display: grid; grid-template-columns: minmax(43px, max-content) minmax(0, 1fr); gap: 12px; align-items: center; min-width: 0; }
     .client-number { display: grid; min-width: 43px; max-width: 140px; min-height: 43px; padding: 7px 9px; place-items: center; border-radius: 10px; color: var(--green-dark); background: var(--green-pale); font-size: 12px; font-weight: 750; text-align: center; overflow-wrap: anywhere; }
@@ -249,6 +283,11 @@
     .client-works-title { margin: 0 0 7px; font-size: 11px; font-weight: 700; }
     .client-works .table-wrap { border-top: 1px solid #f0f1ee; }
     .client-works td { padding: 10px 8px; }
+    .client-budget-assignment { margin-bottom: 17px; }
+    .client-budget-assignment-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 13px; }
+    .client-budget-assignment-fields label { display: grid; gap: 6px; color: #536057; font-size: 10px; font-weight: 650; }
+    .client-budget-list { display: grid; min-width: 190px; gap: 3px; }
+    .client-budget-list .text-link { overflow-wrap: anywhere; text-align: left; }
     .project-attachment-list { display: grid; gap: 8px; padding: 18px 23px 22px; }
     #project-files-list { display: grid; gap: 8px; }
     .project-attachment-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; }
@@ -487,6 +526,7 @@
       .content { padding-right: 24px; padding-left: 24px; }
       .topbar { padding-right: 24px; padding-left: 24px; }
       .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .client-metrics, .budgets-summary { grid-template-columns: repeat(2,minmax(0,1fr)); }
       .note-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
     }
     @media (max-width: 720px) {
@@ -532,10 +572,18 @@
       .calendar-event { padding: 3px; font-size: 8px; }
       .note-grid { grid-template-columns: 1fr; }
       .finance-summary { grid-template-columns: 1fr; }
+      .budgets-summary { grid-template-columns: 1fr; }
       .materials-summary { grid-template-columns: 1fr; }
       .inventory-metrics { grid-template-columns: 1fr; }
       .client-card-head { flex-direction: column; }
       .client-actions { justify-content: flex-start; }
+      .provider-details { grid-template-columns: 1fr; }
+      .provider-actions { justify-content: flex-start; }
+      .employee-card-head { flex-wrap: wrap; }
+      .employee-actions { width: 100%; justify-content: flex-start; }
+      .employee-history-grid { grid-template-columns: 1fr; }
+      .employee-totals { gap: 6px; }
+      .employee-total { padding: 9px 7px; }
       .client-totals { gap: 6px; padding-right: 12px; padding-left: 12px; }
       .client-total { padding: 9px 7px; }
       .client-total strong { font-size: 11px; }
@@ -594,11 +642,11 @@
       <div class="form-field"><label for="project-client">Cliente</label><select class="select" id="project-client" name="clientId"><option value="">Sin asignar</option></select></div>
       <div class="form-field"><label for="project-location">Ubicación</label><input class="field" id="project-location" name="location" maxlength="70" placeholder="Ciudad o sector"></div>
       <div class="form-field"><label for="project-date">Fecha de inicio *</label><input class="field" id="project-date" name="date" type="date" required></div>
-      <div class="form-field"><label for="project-status">Estado</label><select class="select" id="project-status" name="status"><option>Planificada</option><option>En ejecución</option><option>Pausada</option><option>Finalizada</option></select></div>
-      <div class="form-field"><label for="project-budget">Presupuesto (USD) *</label><input class="field" id="project-budget" name="budget" type="number" min="0" step="any" required placeholder="0.00"></div>
-      <div class="form-field"><label for="project-paid">Monto cobrado (USD)</label><input class="field" id="project-paid" name="paid" type="number" min="0" step="any" value="0"></div>
-      <div class="form-field"><label for="project-materials-budget">Presupuesto de materiales (USD)</label><input class="field" id="project-materials-budget" name="materialsBudget" type="number" min="0" step="any" value="0"></div>
-      <div class="form-field"><label for="project-materials-paid">Cobrado por materiales (USD)</label><input class="field" id="project-materials-paid" name="materialsPaid" type="number" min="0" step="any" value="0"></div>
+      <div class="form-field"><label for="project-status">Estado</label><select class="select" id="project-status" name="status"><option>Presupuestada</option><option>Planificada</option><option>En ejecución</option><option>Pausada</option><option>Finalizada</option></select></div>
+      <div class="form-field"><label for="project-budget">Presupuesto de mano de obra (ARS) *</label><input class="field" id="project-budget" name="budget" type="number" min="0" step="any" required placeholder="0.00"></div>
+      <div class="form-field"><label for="project-paid">Cobrado de mano de obra (ARS)</label><input class="field" id="project-paid" name="paid" type="number" min="0" step="any" value="0"></div>
+      <div class="form-field"><label for="project-materials-budget">Presupuesto de materiales (ARS)</label><input class="field" id="project-materials-budget" name="materialsBudget" type="number" min="0" step="any" value="0"></div>
+      <div class="form-field"><label for="project-materials-paid">Cobrado por materiales (ARS)</label><input class="field" id="project-materials-paid" name="materialsPaid" type="number" min="0" step="any" value="0"></div>
       <p class="card-hint full">Los importes se registran por separado y pueden superar entre sí los valores de presupuesto o cobro general.</p>
       <div class="form-field full"><label for="project-notes">Detalles</label><textarea class="textarea" id="project-notes" name="notes" maxlength="400" placeholder="Descripción breve o próximos pasos"></textarea></div>
       <div class="dialog-actions"><button class="btn" type="button" data-close>Cancelar</button><button class="btn btn-primary" type="submit">Guardar obra</button></div>
@@ -631,6 +679,92 @@
     </form>
   </dialog>
 
+  <dialog id="provider-dialog">
+    <div class="dialog-head">
+      <div><h2 id="provider-dialog-title">Registrar proveedor</h2><p>Guarda qué ofrece y cómo contactarlo.</p></div>
+      <button class="close-btn" type="button" aria-label="Cerrar" data-close>×</button>
+    </div>
+    <form class="dialog-form" id="provider-form">
+      <input type="hidden" name="id">
+      <div class="form-field full"><label for="provider-name">Proveedor o empresa *</label><input class="field" id="provider-name" name="name" required maxlength="100" placeholder="Nombre del proveedor"></div>
+      <div class="form-field full"><label for="provider-service">Qué provee o qué trabajo realiza</label><input class="field" id="provider-service" name="service" maxlength="160" placeholder="Ej. Materiales eléctricos, carpintería, fletes"></div>
+      <div class="form-field"><label for="provider-contact-name">Persona de contacto</label><input class="field" id="provider-contact-name" name="contactName" maxlength="100"></div>
+      <div class="form-field"><label for="provider-phone">Teléfono</label><input class="field" id="provider-phone" name="phone" type="tel" maxlength="30"></div>
+      <div class="form-field"><label for="provider-email">Correo electrónico</label><input class="field" id="provider-email" name="email" type="email" maxlength="100"></div>
+      <div class="form-field"><label for="provider-city">Ciudad</label><input class="field" id="provider-city" name="city" maxlength="80"></div>
+      <div class="form-field full"><label for="provider-address">Domicilio o dirección</label><input class="field" id="provider-address" name="address" maxlength="160"></div>
+      <div class="form-field full"><label for="provider-notes">Notas</label><textarea class="textarea" id="provider-notes" name="notes" maxlength="500" placeholder="Horarios, condiciones u otros datos útiles"></textarea></div>
+      <div class="dialog-actions"><button class="btn" type="button" data-close>Cancelar</button><button class="btn btn-primary" type="submit">Guardar proveedor</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="employee-dialog">
+    <div class="dialog-head">
+      <div><h2 id="employee-dialog-title">Registrar empleado</h2><p>Guarda sus datos personales y de contacto.</p></div>
+      <button class="close-btn" type="button" aria-label="Cerrar" data-close>×</button>
+    </div>
+    <form class="dialog-form" id="employee-form">
+      <input type="hidden" name="id">
+      <input type="hidden" name="removePhoto" value="">
+      <div class="form-field"><label for="employee-name">Nombre y apellido *</label><input class="field" id="employee-name" name="name" required maxlength="100"></div>
+      <div class="form-field"><label for="employee-dni">DNI</label><input class="field" id="employee-dni" name="dni" inputmode="numeric" maxlength="20"></div>
+      <div class="form-field"><label for="employee-age">Edad</label><input class="field" id="employee-age" name="age" type="number" min="0" max="120" step="1"></div>
+      <div class="form-field"><label for="employee-phone">Teléfono</label><input class="field" id="employee-phone" name="phone" type="tel" maxlength="30"></div>
+      <div class="form-field"><label for="employee-email">Correo electrónico</label><input class="field" id="employee-email" name="email" type="email" maxlength="100"></div>
+      <div class="form-field"><label for="employee-city">Ciudad</label><input class="field" id="employee-city" name="city" maxlength="80"></div>
+      <div class="form-field"><label for="employee-sex">Sexo</label><select class="select" id="employee-sex" name="sex"><option value="">Sin especificar</option><option>Femenino</option><option>Masculino</option><option>Otro</option><option>Prefiere no decirlo</option></select></div>
+      <div class="form-field full"><label for="employee-payment-account">Alias o CBU para transferencias</label><input class="field" id="employee-payment-account" name="paymentAccount" maxlength="120" placeholder="Alias o CBU del empleado"></div>
+      <div class="form-field"><label for="employee-occupation">Oficio / especialidad</label><input class="field" id="employee-occupation" name="occupation" maxlength="80" placeholder="Ej. Carpintero"></div>
+      <div class="form-field"><label for="employee-status">Estado</label><select class="select" id="employee-status" name="status"><option>Activo</option><option>Inactivo</option></select></div>
+      <div class="form-field full"><label for="employee-address">Domicilio</label><input class="field" id="employee-address" name="address" maxlength="160"></div>
+      <div class="form-field full"><label for="employee-emergency-contact">Contacto de emergencia</label><input class="field" id="employee-emergency-contact" name="emergencyContact" maxlength="120" placeholder="Nombre y teléfono"></div>
+      <div class="form-field full">
+        <label for="employee-photo">Foto</label>
+        <div class="employee-photo-picker">
+          <img id="employee-photo-preview" alt="Foto del empleado" hidden>
+          <span id="employee-photo-fallback">Sin foto seleccionada</span>
+          <button class="text-link btn-danger" type="button" data-clear-employee-photo hidden>Quitar foto</button>
+        </div>
+        <input class="field" id="employee-photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif,image/avif,image/bmp">
+        <span class="card-hint">JPG, PNG, WebP, GIF, HEIC, AVIF o BMP · máximo 5 MB</span>
+      </div>
+      <div class="form-field full"><label for="employee-notes">Notas</label><textarea class="textarea" id="employee-notes" name="notes" maxlength="500"></textarea></div>
+      <div class="dialog-actions"><button class="btn" type="button" data-close>Cancelar</button><button class="btn btn-primary" type="submit">Guardar empleado</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="employee-payment-dialog">
+    <div class="dialog-head">
+      <div><h2 id="employee-payment-dialog-title">Registrar pago</h2><p>Indica el medio de pago. Los pagos se guardan por separado de las finanzas actuales de las obras.</p></div>
+      <button class="close-btn" type="button" aria-label="Cerrar" data-close>×</button>
+    </div>
+    <form class="dialog-form" id="employee-payment-form">
+      <input type="hidden" name="employeeId">
+      <div class="form-field"><label for="employee-payment-date">Fecha *</label><input class="field" id="employee-payment-date" name="date" type="date" required></div>
+      <div class="form-field"><label for="employee-payment-amount">Monto (ARS) *</label><input class="field" id="employee-payment-amount" name="amount" type="number" min="0.01" step="any" required></div>
+      <div class="form-field full"><label for="employee-payment-method">Medio de pago *</label><select class="select" id="employee-payment-method" name="method" required><option value="">Selecciona un medio</option><option>Efectivo</option><option>Transferencia por CBU</option><option>Transferencia por alias</option><option>Otro</option></select></div>
+      <div class="form-field full"><label for="employee-payment-account-info">Alias o CBU guardado en la ficha</label><input class="field" id="employee-payment-account-info" type="text" readonly aria-readonly="true"></div>
+      <div class="form-field full"><label for="employee-payment-project">Obra / proyecto</label><select class="select" id="employee-payment-project" name="projectId"></select></div>
+      <div class="form-field full"><label for="employee-payment-note">Detalle</label><input class="field" id="employee-payment-note" name="note" maxlength="160" placeholder="Ej. Adelanto, semana trabajada"></div>
+      <div class="dialog-actions"><button class="btn" type="button" data-close>Cancelar</button><button class="btn btn-primary" type="submit">Guardar pago</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="employee-assignment-dialog">
+    <div class="dialog-head">
+      <div><h2 id="employee-assignment-dialog-title">Registrar obra trabajada</h2><p>Guarda el historial de proyectos aunque todavía no haya pagos.</p></div>
+      <button class="close-btn" type="button" aria-label="Cerrar" data-close>×</button>
+    </div>
+    <form class="dialog-form" id="employee-assignment-form">
+      <input type="hidden" name="employeeId">
+      <div class="form-field full"><label for="employee-assignment-project">Obra / proyecto *</label><select class="select" id="employee-assignment-project" name="projectId" required></select></div>
+      <div class="form-field"><label for="employee-assignment-start">Desde *</label><input class="field" id="employee-assignment-start" name="startDate" type="date" required></div>
+      <div class="form-field"><label for="employee-assignment-end">Hasta</label><input class="field" id="employee-assignment-end" name="endDate" type="date"></div>
+      <div class="form-field full"><label for="employee-assignment-note">Detalle</label><input class="field" id="employee-assignment-note" name="note" maxlength="160"></div>
+      <div class="dialog-actions"><button class="btn" type="button" data-close>Cancelar</button><button class="btn btn-primary" type="submit">Guardar obra trabajada</button></div>
+    </form>
+  </dialog>
+
   <dialog id="note-dialog">
     <div class="dialog-head">
       <div><h2>Nueva nota</h2><p>Guarda un recordatorio para el equipo.</p></div>
@@ -654,7 +788,7 @@
       <div class="form-field"><label for="material-unit">Unidad *</label><select class="select" id="material-unit" name="unit" required><option value="kg">Kilogramos (kg)</option><option value="L">Litros (L)</option><option value="unidades">Unidades</option></select></div>
       <div class="form-field"><label for="material-initial-stock">Stock inicial</label><input class="field" id="material-initial-stock" name="initialStock" type="number" min="0" step="0.01" value="0" required></div>
       <div class="form-field full"><label for="material-minimum-stock">Stock mínimo</label><input class="field" id="material-minimum-stock" name="minimumStock" type="number" min="0" step="0.01" placeholder="Ej. 5"><span class="card-hint">Recibirás una alerta en el Panel cuando el stock llegue a este nivel. Déjalo vacío si no quieres alertas.</span></div>
-      <div class="form-field full"><label for="material-unit-price">Precio unitario (USD) *</label><input class="field" id="material-unit-price" name="unitPrice" type="number" min="0" step="0.01" value="0" required></div>
+      <div class="form-field full"><label for="material-unit-price">Precio unitario (ARS) *</label><input class="field" id="material-unit-price" name="unitPrice" type="number" min="0" step="0.01" value="0" required></div>
       <p class="card-hint full" id="material-form-hint">El stock inicial se guardará como una entrada. Luego podrás registrar entradas y salidas.</p>
       <div class="dialog-actions"><button class="btn" type="button" data-close>Cancelar</button><button class="btn btn-primary" type="submit">Guardar material</button></div>
     </form>
@@ -727,6 +861,8 @@
         ["dashboard", "Panel", "⌂"],
         ["projects", "Obras", "▤"],
         ["clients", "Clientes", "♙"],
+        ["employees", "Empleados", "♟"],
+        ["providers", "Proveedores", "▣"],
         ["calendar", "Calendario", "▦"],
         ["budgets", "Presupuestos", "◫"],
         ["client-budget", "Presupuesto cliente", "▤"],
@@ -798,21 +934,24 @@
           { id: crypto.randomUUID(), name: "Diseño y obra de terraza", client: "Proyecto residencial", location: "Totoracocha", date: day(11), status: "En ejecución", budget: 7400, paid: 4200, notes: "Impermeabilización y estructura liviana." },
           { id: crypto.randomUUID(), name: "Adecuación de oficinas", client: "Proyecto corporativo", location: "Cuenca", date: day(18), status: "Pausada", budget: 9200, paid: 2500, notes: "Pendiente aprobación de acabados." }
         ],
+        employees: [],
         notes: [
           { id: crypto.randomUUID(), title: "Revisar cronograma semanal", body: "Confirmar avances y coordinar las entregas de materiales con cada frente de trabajo.", createdAt: new Date().toISOString() },
           { id: crypto.randomUUID(), title: "Seguimiento de presupuestos", body: "Dar seguimiento a propuestas pendientes y actualizar los próximos pasos.", createdAt: new Date().toISOString() }
         ],
         goals: { works: { value: 3, target: 5, label: "Obras en ejecución" }, collections: { value: 2, target: 4, label: "Cobros completados" } },
         inventory: [],
-        documents: { clientBudget: null, materialsList: null, cutList: null, materialCatalog: defaultMaterialCatalog(), laborRates: defaultLaborRates() }
+        documents: { clientBudget: null, clientBudgets: [], materialsList: null, cutList: null, materialCatalog: defaultMaterialCatalog(), laborRates: defaultLaborRates() }
       });
       const emptyState = () => ({
         projects: [],
         clients: [],
+        employees: [],
+        providers: [],
         notes: [],
         goals: { works: { value: 0, target: 5, label: "Obras en ejecución" }, collections: { value: 0, target: 4, label: "Cobros completados" } },
         inventory: [],
-        documents: { clientBudget: null, materialsList: null, cutList: null, materialCatalog: defaultMaterialCatalog(), laborRates: defaultLaborRates() }
+        documents: { clientBudget: null, clientBudgets: [], materialsList: null, cutList: null, materialCatalog: defaultMaterialCatalog(), laborRates: defaultLaborRates() }
       });
       let state;
       let databaseState = null;
@@ -857,12 +996,73 @@
         if (!Array.isArray(workspace.inventory)) workspace.inventory = [];
         if (!workspace.documents || typeof workspace.documents !== "object") workspace.documents = {};
         if (!workspace.documents.clientBudget || typeof workspace.documents.clientBudget !== "object") workspace.documents.clientBudget = null;
+        if (!Array.isArray(workspace.documents.clientBudgets)) workspace.documents.clientBudgets = [];
         if (!workspace.documents.materialsList || typeof workspace.documents.materialsList !== "object") workspace.documents.materialsList = null;
         if (!workspace.documents.cutList || typeof workspace.documents.cutList !== "object") workspace.documents.cutList = null;
         ensureCutOptimizerDraft(workspace.documents);
         ensureMaterialCatalog(workspace.documents);
         ensureLaborRates(workspace.documents);
         if (!Array.isArray(workspace.clients)) workspace.clients = [];
+        if (!Array.isArray(workspace.employees)) workspace.employees = [];
+        if (!Array.isArray(workspace.providers)) workspace.providers = [];
+        workspace.providers = workspace.providers
+          .filter((provider) => provider && typeof provider === "object")
+          .map((provider) => ({
+            ...provider,
+            id: String(provider.id || crypto.randomUUID()),
+            name: String(provider.name || ""),
+            service: String(provider.service || ""),
+            contactName: String(provider.contactName || ""),
+            phone: String(provider.phone || ""),
+            email: String(provider.email || ""),
+            city: String(provider.city || ""),
+            address: String(provider.address || ""),
+            notes: String(provider.notes || "")
+          }));
+        workspace.employees = workspace.employees
+          .filter((employee) => employee && typeof employee === "object")
+          .map((employee) => ({
+            ...employee,
+            id: String(employee.id || crypto.randomUUID()),
+            name: String(employee.name || ""),
+            dni: String(employee.dni || ""),
+            age: String(employee.age ?? ""),
+            phone: String(employee.phone || ""),
+            email: String(employee.email || ""),
+            city: String(employee.city || ""),
+            sex: String(employee.sex || ""),
+            paymentAccount: String(employee.paymentAccount || ""),
+            address: String(employee.address || ""),
+            occupation: String(employee.occupation || ""),
+            emergencyContact: String(employee.emergencyContact || ""),
+            status: employee.status === "Inactivo" ? "Inactivo" : "Activo",
+            photoPath: String(employee.photoPath || ""),
+            photoName: String(employee.photoName || ""),
+            notes: String(employee.notes || ""),
+            assignments: Array.isArray(employee.assignments)
+              ? employee.assignments.filter((assignment) => assignment && typeof assignment === "object").map((assignment) => ({
+                ...assignment,
+                id: String(assignment.id || crypto.randomUUID()),
+                projectId: String(assignment.projectId || ""),
+                projectName: String(assignment.projectName || ""),
+                startDate: String(assignment.startDate || ""),
+                endDate: String(assignment.endDate || ""),
+                note: String(assignment.note || "")
+              }))
+              : [],
+            payments: Array.isArray(employee.payments)
+              ? employee.payments.filter((payment) => payment && typeof payment === "object").map((payment) => ({
+                ...payment,
+                id: String(payment.id || crypto.randomUUID()),
+                date: String(payment.date || ""),
+                amount: Number(payment.amount) || 0,
+                method: String(payment.method || "Sin especificar"),
+                projectId: String(payment.projectId || ""),
+                projectName: String(payment.projectName || ""),
+                note: String(payment.note || "")
+              }))
+              : []
+          }));
         const getNextClientNumber = () => {
           const max = workspace.clients.reduce((highest, client) => {
             const number = Number(client.number);
@@ -989,6 +1189,28 @@
       const projectFilesList = document.getElementById("project-files-list");
       const clientDialog = document.getElementById("client-dialog");
       const clientForm = document.getElementById("client-form");
+      const providerDialog = document.getElementById("provider-dialog");
+      const providerForm = document.getElementById("provider-form");
+      const employeeDialog = document.getElementById("employee-dialog");
+      const employeeForm = document.getElementById("employee-form");
+      const employeePaymentDialog = document.getElementById("employee-payment-dialog");
+      const employeePaymentForm = document.getElementById("employee-payment-form");
+      const employeeAssignmentDialog = document.getElementById("employee-assignment-dialog");
+      const employeeAssignmentForm = document.getElementById("employee-assignment-form");
+      const employeePhotoPreview = document.getElementById("employee-photo-preview");
+      const employeePhotoFallback = document.getElementById("employee-photo-fallback");
+      const employeePhotoTypes = new Set(["image/jpeg", "image/png", "image/webp", "image/gif", "image/heic", "image/heif", "image/avif", "image/bmp"]);
+      let employeePhotoPreviewUrl = "";
+      employeePhotoPreview.addEventListener("error", () => {
+        if (!employeePhotoPreview.getAttribute("src")) return;
+        employeePhotoPreview.hidden = true;
+        employeePhotoFallback.textContent = "No se pudo mostrar la vista previa";
+        employeePhotoFallback.hidden = false;
+      });
+      employeeDialog.addEventListener("close", () => {
+        if (employeePhotoPreviewUrl) URL.revokeObjectURL(employeePhotoPreviewUrl);
+        employeePhotoPreviewUrl = "";
+      });
       const noteDialog = document.getElementById("note-dialog");
       const projectForm = document.getElementById("project-form");
       let currentProjectFilesId = "";
@@ -996,7 +1218,8 @@
       const materialForm = document.getElementById("material-form");
       const movementDialog = document.getElementById("movement-dialog");
       const movementForm = document.getElementById("movement-form");
-      const currency = new Intl.NumberFormat("es-EC", { style: "currency", currency: "USD", maximumFractionDigits: 0 });
+      const currency = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", currencyDisplay: "code", maximumFractionDigits: 0 });
+      const clientBudgetAmountFormat = new Intl.NumberFormat("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const fmtMoney = (value) => currency.format(Number(value) || 0);
       const parseDate = (value) => new Date(`${value}T12:00:00`);
       const fmtDate = (value, options = { day: "numeric", month: "short" }) =>
@@ -1117,14 +1340,146 @@
           setAuthError(error.message || "No se pudo iniciar sesión. Revisa los datos e inténtalo nuevamente.");
         }
       });
-      const activeProjects = () => state.projects.filter((project) => project.status !== "Finalizada");
-      const total = (key) => state.projects.reduce((sum, project) => sum + (Number(project[key]) || 0), 0);
-      const balance = (project) => Math.max(0, Number(project.budget) - Number(project.paid));
+      const activeProjects = () => state.projects.filter((project) => !["Finalizada", "Presupuestada"].includes(project.status));
+      const total = (key, projects = state.projects) => projects.reduce((sum, project) =>
+        sum + (project.status === "Presupuestada" ? 0 : Number(project[key]) || 0), 0
+      );
+      const proposedBudgetTotal = () => state.projects.reduce((sum, project) =>
+        sum + (project.status === "Presupuestada" ? Number(project.budget) || 0 : 0), 0
+      );
+      const proposedMaterialsBudgetTotal = () => state.projects.reduce((sum, project) =>
+        sum + (project.status === "Presupuestada" ? Number(project.materialsBudget) || 0 : 0), 0
+      );
+      const balance = (project) => project.status === "Presupuestada"
+        ? 0
+        : Math.max(0, Number(project.budget) - Number(project.paid));
       const statusClass = (status) => ({
-        "En ejecución": "active", "Planificada": "planned", "Pausada": "paused", "Finalizada": "done"
+        "En ejecución": "active", "Planificada": "planned", "Presupuestada": "proposal", "Pausada": "paused", "Finalizada": "done"
       })[status] || "paused";
       const statusBadge = (status) => `<span class="status status-${statusClass(status)}">${safe(status)}</span>`;
       const clientForProject = (project) => state.clients.find((client) => client.id === project.clientId);
+      const employeePayments = (employee) => Array.isArray(employee.payments) ? employee.payments : [];
+      const employeeAssignments = (employee) => Array.isArray(employee.assignments) ? employee.assignments : [];
+      const employeeTotalPaid = (employee) => employeePayments(employee)
+        .reduce((sum, payment) => sum + (Number(payment.amount) || 0), 0);
+      const employeeProjectName = (employee, projectId) => {
+        const project = state.projects.find((item) => item.id === projectId);
+        const assignment = employeeAssignments(employee).find((item) => item.projectId === projectId);
+        const payment = employeePayments(employee).find((item) => item.projectId === projectId);
+        return project?.name || assignment?.projectName || payment?.projectName || "Obra eliminada";
+      };
+      function employeeWorkSummary(employee) {
+        const assignments = employeeAssignments(employee);
+        const payments = employeePayments(employee);
+        const projectIds = [...new Set([
+          ...assignments.map((assignment) => assignment.projectId),
+          ...payments.map((payment) => payment.projectId)
+        ].filter(Boolean))];
+        const rows = projectIds.map((projectId) => {
+          const projectAssignments = assignments.filter((assignment) => assignment.projectId === projectId);
+          const dates = projectAssignments.length
+            ? projectAssignments.map((assignment) => `${fmtDate(assignment.startDate)}${assignment.endDate ? ` – ${fmtDate(assignment.endDate)}` : " – En curso"}${assignment.note ? `<div class="table-sub">${safe(assignment.note)}</div>` : ""}`).join("<br>")
+            : "Vinculada por pago";
+          const actions = projectAssignments.length
+            ? projectAssignments.map((assignment) => `<button class="text-link btn-danger" type="button" data-delete-employee-assignment="${safe(assignment.id)}" data-employee-id="${safe(employee.id)}">Quitar</button>`).join(" ")
+            : "—";
+          const paid = payments.filter((payment) => payment.projectId === projectId)
+            .reduce((sum, payment) => sum + (Number(payment.amount) || 0), 0);
+          return `<tr><td>${safe(employeeProjectName(employee, projectId))}</td><td>${dates}</td><td class="amount">${fmtMoney(paid)}</td><td>${actions}</td></tr>`;
+        });
+        const unassignedPaid = payments.filter((payment) => !payment.projectId)
+          .reduce((sum, payment) => sum + (Number(payment.amount) || 0), 0);
+        if (unassignedPaid > 0) rows.push(`<tr><td>Sin obra asignada</td><td>—</td><td class="amount">${fmtMoney(unassignedPaid)}</td><td>—</td></tr>`);
+        return rows.length
+          ? rows.join("")
+          : `<tr><td colspan="4" class="card-hint">Todavía no hay obras registradas.</td></tr>`;
+      }
+      function employeePaymentRows(employee) {
+        const payments = [...employeePayments(employee)].sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+        return payments.length
+          ? payments.map((payment) => `<tr><td>${safe(payment.date ? fmtDate(payment.date) : "Sin fecha")}</td><td>${safe(payment.projectId ? employeeProjectName(employee, payment.projectId) : "Sin obra")}</td><td class="amount">${fmtMoney(payment.amount)}</td><td>${safe(payment.method || "Sin especificar")}</td><td>${safe(payment.note || "—")}</td><td><button class="text-link btn-danger" type="button" data-delete-employee-payment="${safe(payment.id)}" data-employee-id="${safe(employee.id)}">Eliminar</button></td></tr>`).join("")
+          : `<tr><td colspan="6" class="card-hint">Todavía no hay pagos registrados.</td></tr>`;
+      }
+      function employeesPage() {
+        const employees = [...state.employees].sort((a, b) => a.name.localeCompare(b.name, "es"));
+        const action = `<button class="btn btn-primary" type="button" data-new-employee>＋ Nuevo empleado</button>`;
+        const totalPaid = employees.reduce((sum, employee) => sum + employeeTotalPaid(employee), 0);
+        const activeCount = employees.filter((employee) => employee.status === "Activo").length;
+        const cards = employees.length ? employees.map((employee) => {
+          const assignments = employeeAssignments(employee);
+          const projectCount = new Set([
+            ...assignments.map((assignment) => assignment.projectId),
+            ...employeePayments(employee).map((payment) => payment.projectId)
+          ].filter(Boolean)).size;
+          const profileDetails = [
+            employee.dni ? `DNI ${employee.dni}` : "",
+            employee.age ? `${employee.age} años` : "",
+            employee.sex ? `Sexo ${employee.sex}` : "",
+            employee.phone ? `Tel. ${employee.phone}` : "",
+            employee.email,
+            employee.city ? `Ciudad ${employee.city}` : "",
+            employee.occupation ? `Oficio ${employee.occupation}` : "",
+            employee.paymentAccount ? `Alias/CBU ${employee.paymentAccount}` : ""
+          ].filter(Boolean).map(safe).join(" · ");
+          return `<article class="card employee-card">
+            <div class="employee-card-head">
+              <div class="employee-avatar"><img data-employee-photo="${safe(employee.id)}" alt="Foto de ${safe(employee.name)}" hidden><span>${safe(employee.name.trim().charAt(0).toLocaleUpperCase("es") || "?")}</span></div>
+              <div class="employee-info"><div class="employee-name">${safe(employee.name)}</div><span class="employee-badge ${employee.status === "Activo" ? "active" : "inactive"}">${safe(employee.status)}</span><div class="employee-meta">${profileDetails || "Sin otros datos de contacto"}${employee.address ? `<br>${safe(employee.address)}` : ""}${employee.emergencyContact ? `<br>Emergencia: ${safe(employee.emergencyContact)}` : ""}</div></div>
+              <div class="employee-actions">
+                <button class="text-link" type="button" data-edit-employee="${safe(employee.id)}">Editar</button>
+                <button class="text-link" type="button" data-employee-add-assignment="${safe(employee.id)}">＋ Obra trabajada</button>
+                <button class="text-link" type="button" data-employee-add-payment="${safe(employee.id)}">＋ Registrar pago</button>
+                <button class="text-link btn-danger" type="button" data-delete-employee="${safe(employee.id)}">Eliminar</button>
+              </div>
+            </div>
+            <div class="employee-totals">
+              <div class="employee-total"><span>Total pagado</span><strong>${fmtMoney(employeeTotalPaid(employee))}</strong></div>
+              <div class="employee-total"><span>Obras / proyectos trabajados</span><strong>${projectCount}</strong></div>
+            </div>
+            <div class="employee-history-grid">
+              <section class="employee-history-panel"><h3>Obras trabajadas y total pagado por obra</h3><div class="table-wrap"><table><thead><tr><th>OBRA</th><th>PERÍODO</th><th>PAGADO</th><th></th></tr></thead><tbody>${employeeWorkSummary(employee)}</tbody></table></div></section>
+              <section class="employee-history-panel"><h3>Historial de pagos</h3><div class="table-wrap"><table><thead><tr><th>FECHA</th><th>OBRA</th><th>MONTO</th><th>MEDIO DE PAGO</th><th>DETALLE</th><th></th></tr></thead><tbody>${employeePaymentRows(employee)}</tbody></table></div></section>
+            </div>
+          </article>`;
+        }).join("") : `<section class="card"><div class="empty-state">Todavía no hay empleados. Agrega uno para registrar sus datos, obras y pagos.</div></section>`;
+        return `${heading("Personal", "Empleados", "Administra las fichas del personal y consulta los pagos por empleado y por obra.", action)}
+          <section class="metrics" aria-label="Resumen de empleados">
+            ${metric("Empleados registrados", employees.length, "fichas del personal", "♟")}
+            ${metric("Empleados activos", activeCount, "disponibles para asignar a obras", "✓")}
+            ${metric("Total pagado", fmtMoney(totalPaid), "pagos registrados al personal", "$")}
+          </section>
+          <div class="employee-list">${cards}</div>`;
+      }
+      function providersPage() {
+        const providers = [...state.providers].sort((a, b) => a.name.localeCompare(b.name, "es"));
+        const action = `<button class="btn btn-primary" type="button" data-new-provider>＋ Nuevo proveedor</button>`;
+        const withContact = providers.filter((provider) => provider.phone || provider.email).length;
+        const cards = providers.length ? providers.map((provider) => {
+          const details = [
+            provider.contactName ? ["Contacto", provider.contactName] : null,
+            provider.phone ? ["Teléfono", provider.phone] : null,
+            provider.email ? ["Correo", provider.email] : null,
+            provider.city ? ["Ciudad", provider.city] : null,
+            provider.address ? ["Dirección", provider.address] : null,
+            provider.notes ? ["Notas", provider.notes] : null
+          ].filter(Boolean);
+          return `<article class="card provider-card">
+            <div class="card-head">
+              <div><h2 class="card-title">${safe(provider.name)}</h2><div class="card-hint">${safe(provider.service || "Actividad no especificada")}</div></div>
+              <div class="provider-actions"><button class="text-link" type="button" data-edit-provider="${safe(provider.id)}">Editar</button><button class="text-link btn-danger" type="button" data-delete-provider="${safe(provider.id)}">Eliminar</button></div>
+            </div>
+            <div class="provider-details">${details.length
+              ? details.map(([label, value]) => `<div class="provider-detail"><strong>${label}:</strong> ${safe(value)}</div>`).join("")
+              : `<div class="provider-detail">Sin datos de contacto cargados.</div>`}</div>
+          </article>`;
+        }).join("") : `<section class="card"><div class="empty-state">Todavía no hay proveedores registrados. Agrega uno para guardar qué ofrece y sus datos de contacto.</div></section>`;
+        return `${heading("Compras y servicios", "Proveedores", "Guarda qué ofrece cada proveedor y sus datos para contactarlo.", action)}
+          <section class="metrics" aria-label="Resumen de proveedores">
+            ${metric("Proveedores registrados", providers.length, "empresas o personas cargadas", "▣")}
+            ${metric("Con contacto guardado", withContact, "con teléfono o correo electrónico", "☎")}
+          </section>
+          <div class="provider-list">${cards}</div>`;
+      }
       const saveDatabaseSnapshot = (snapshot) => {
         if (!database) return;
         databaseWriteQueue = databaseWriteQueue.then(() => new Promise((resolve, reject) => {
@@ -1151,7 +1506,8 @@
           const sheet = content.querySelector(".client-budget-sheet");
           if (!sheet) return;
           const detailEditor = content.querySelector("#budget-detail-text");
-          state.documents.clientBudget = {
+          const previousDraft = state.documents.clientBudget || {};
+          const draft = {
             number: sheet.querySelector("#presupuestoNum").value,
             date: sheet.querySelector("#fecha").value,
             customer: sheet.querySelector("#senores").value,
@@ -1166,8 +1522,22 @@
               amount: row.querySelector(".importe").value
             })),
             detailText: detailEditor.innerText,
-            detailHtml: detailEditor.innerHTML
+            detailHtml: detailEditor.innerHTML,
+            clientId: content.querySelector("#client-budget-client")?.value || "",
+            projectId: content.querySelector("#client-budget-project")?.value || "",
+            savedBudgetId: previousDraft.savedBudgetId || ""
           };
+          state.documents.clientBudget = draft;
+          const linkedProject = state.projects.find((project) =>
+            project.id === draft.projectId && project.clientId === draft.clientId
+          );
+          if (draft.savedBudgetId && linkedProject) {
+            const savedIndex = state.documents.clientBudgets.findIndex((budget) => budget.id === draft.savedBudgetId);
+            if (savedIndex >= 0) {
+              const { savedBudgetId, ...savedBudget } = draft;
+              state.documents.clientBudgets[savedIndex] = { ...savedBudget, id: savedBudgetId };
+            }
+          }
           persist();
           return;
         }
@@ -1272,8 +1642,11 @@
         state = backup.data;
         if (!state.documents || typeof state.documents !== "object") state.documents = {};
         if (!state.documents.clientBudget || typeof state.documents.clientBudget !== "object") state.documents.clientBudget = null;
+        if (!Array.isArray(state.documents.clientBudgets)) state.documents.clientBudgets = [];
         if (!state.documents.materialsList || typeof state.documents.materialsList !== "object") state.documents.materialsList = null;
         if (!state.documents.cutList || typeof state.documents.cutList !== "object") state.documents.cutList = null;
+        if (!Array.isArray(state.employees)) state.employees = [];
+        if (!Array.isArray(state.providers)) state.providers = [];
         ensureCutOptimizerDraft(state.documents);
         ensureMaterialCatalog(state.documents);
         ensureLaborRates(state.documents);
@@ -1467,9 +1840,9 @@
         return `${heading("Gestión de obras", "Controla cada avance.", "Un vistazo claro a las obras, los presupuestos y los cobros de tu equipo.")}
           <section class="metrics" aria-label="Resumen">
             ${metric("Obras activas", running, `${state.projects.length} obras registradas`, "▤")}
-            ${metric("Presupuesto contratado", fmtMoney(total("budget")), "suma de las obras registradas", "◫")}
-            ${metric("Por cobrar", fmtMoney(due), "saldo pendiente de clientes", "$")}
-            ${metric("Cobrado", fmtMoney(total("paid")), "pagos registrados", "✓")}
+            ${metric("Mano de obra aprobada", fmtMoney(total("budget")), "excluye obras Presupuestadas", "◫")}
+            ${metric("Por cobrar aprobado", fmtMoney(due), "saldo pendiente de obras aprobadas", "$")}
+            ${metric("Cobrado aprobado", fmtMoney(total("paid")), "pagos de obras aprobadas", "✓")}
           </section>
           ${inventoryAlerts}
           <div class="dashboard-grid">
@@ -1490,12 +1863,12 @@
         const action = `<button class="btn btn-primary" type="button" data-new-project>＋ Nueva obra</button>`;
         const rows = [...state.projects].sort((a, b) => a.date.localeCompare(b.date));
         return `${heading("Proyectos", "Obras", "Organiza fechas, responsables, estados y valores de cada proyecto.", action)}
-          <section class="card"><div class="toolbar"><div class="toolbar-left"><input class="field search" id="project-search" type="search" placeholder="Buscar obra, cliente o ubicación..." aria-label="Buscar obras"><select class="select" id="project-filter" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option>En ejecución</option><option>Planificada</option><option>Pausada</option><option>Finalizada</option></select></div><span class="card-hint">${state.projects.length} obras registradas</span></div><div id="projects-table">${projectTable(rows)}</div></section>`;
+          <section class="card"><div class="toolbar"><div class="toolbar-left"><input class="field search" id="project-search" type="search" placeholder="Buscar obra, cliente o ubicación..." aria-label="Buscar obras"><select class="select" id="project-filter" aria-label="Filtrar por estado"><option value="">Todos los estados</option><option>Presupuestada</option><option>En ejecución</option><option>Planificada</option><option>Pausada</option><option>Finalizada</option></select></div><span class="card-hint">${state.projects.length} obras registradas</span></div><div id="projects-table">${projectTable(rows)}</div></section>`;
       }
       function projectTable(projects) {
         if (!projects.length) return `<div class="empty-state">No se encontraron obras con esos filtros.</div>`;
-        return `<div class="table-wrap"><table><thead><tr><th>OBRA</th><th>INICIO</th><th>ESTADO</th><th>PRESUPUESTO</th><th>POR COBRAR</th><th></th></tr></thead><tbody>${projects.map((p) =>
-          `<tr><td><div class="table-main">${safe(p.name)}</div><div class="table-sub">${safe(clientForProject(p)?.name || "Cliente pendiente")} · ${safe(p.location || "Ubicación pendiente")}</div></td><td>${fmtDate(p.date, { day: "numeric", month: "short", year: "numeric" })}</td><td>${statusBadge(p.status)}</td><td class="amount">${fmtMoney(p.budget)}</td><td class="amount">${fmtMoney(balance(p))}</td><td><div class="table-actions"><button class="text-link" type="button" data-edit="${p.id}">Editar</button><button class="text-link btn-danger" type="button" data-delete="${p.id}">Eliminar</button></div></td></tr>`
+        return `<div class="table-wrap"><table><thead><tr><th>OBRA</th><th>INICIO</th><th>ESTADO</th><th>MANO DE OBRA</th><th>POR COBRAR</th><th></th></tr></thead><tbody>${projects.map((p) =>
+          `<tr><td><div class="table-main">${safe(p.name)}</div><div class="table-sub">${safe(clientForProject(p)?.name || "Cliente pendiente")} · ${safe(p.location || "Ubicación pendiente")}</div></td><td>${fmtDate(p.date, { day: "numeric", month: "short", year: "numeric" })}</td><td>${statusBadge(p.status)}</td><td class="amount">${fmtMoney(p.budget)}</td><td class="amount">${p.status === "Presupuestada" ? "No aprobado" : fmtMoney(balance(p))}</td><td><div class="table-actions"><button class="text-link" type="button" data-edit="${p.id}">Editar</button><button class="text-link btn-danger" type="button" data-delete="${p.id}">Eliminar</button></div></td></tr>`
         ).join("")}</tbody></table></div>`;
       }
       function clientsPage() {
@@ -1503,21 +1876,23 @@
         const works = state.projects.length;
         const action = `<button class="btn btn-primary" type="button" data-new-client>＋ Nuevo cliente</button>`;
         return `${heading("Cartera de clientes", "Clientes", "Cada cliente tiene un número único y un resumen de sus obras y valores.", action)}
-          <section class="metrics" aria-label="Resumen de clientes">
+          <section class="metrics client-metrics" aria-label="Resumen de clientes">
             ${metric("Clientes registrados", clients.length, "identificados por número único", "♙")}
             ${metric("Obras vinculadas", state.projects.filter((project) => project.clientId).length, `${works} obras registradas`, "▤")}
-            ${metric("Monto contratado", fmtMoney(total("budget")), "suma de todas las obras", "◫")}
-            ${metric("Saldo por cobrar", fmtMoney(total("budget") - total("paid")), "pendiente en todas las obras", "$")}
+            ${metric("Mano de obra aprobada", fmtMoney(total("budget")), "excluye obras Presupuestadas", "◫")}
+            ${metric("Mano de obra presupuestada", fmtMoney(proposedBudgetTotal()), "obras pendientes de aprobación", "◫")}
+            ${metric("Saldo por cobrar", fmtMoney(total("budget") - total("paid")), "solo de obras aprobadas", "$")}
           </section>
           <section class="card"><div class="toolbar"><div class="toolbar-left"><input class="field search" id="client-search" type="search" placeholder="Buscar por número, nombre o contacto..." aria-label="Buscar clientes"></div><span class="card-hint">${clients.length} clientes registrados</span></div><div id="client-list">${clientCards(clients)}</div></section>`;
       }
       function clientCards(clients) {
         if (!clients.length) return `<div class="empty-state">No hay clientes registrados todavía. Agrega uno para organizar sus obras y montos.</div>`;
+        const savedBudgets = Array.isArray(state.documents.clientBudgets) ? state.documents.clientBudgets : [];
         return `<div class="client-list">${clients.map((client) => {
           const projects = state.projects.filter((project) => project.clientId === client.id)
             .sort((a, b) => a.date.localeCompare(b.date));
-          const budget = projects.reduce((sum, project) => sum + (Number(project.budget) || 0), 0);
-          const paid = projects.reduce((sum, project) => sum + (Number(project.paid) || 0), 0);
+          const budget = total("budget", projects);
+          const paid = total("paid", projects);
           const due = projects.reduce((sum, project) => sum + balance(project), 0);
           return `<article class="client-card">
             <div class="client-card-head">
@@ -1525,12 +1900,18 @@
               <div class="client-actions"><button class="text-link" type="button" data-client-project="${client.id}">＋ Nueva obra</button><button class="text-link" type="button" data-edit-client="${client.id}">Editar</button><button class="text-link btn-danger" type="button" data-delete-client="${client.id}"${projects.length ? " disabled title=\"Este cliente tiene obras vinculadas\"" : ""}>Eliminar</button></div>
             </div>
             <div class="client-totals">
-              <div class="client-total"><span>${projects.length} ${projects.length === 1 ? "obra" : "obras"}</span><strong>${fmtMoney(budget)} contratado</strong></div>
-              <div class="client-total"><span>Total cobrado</span><strong>${fmtMoney(paid)}</strong></div>
-              <div class="client-total"><span>Saldo pendiente</span><strong>${fmtMoney(due)}</strong></div>
+              <div class="client-total"><span>${projects.length} ${projects.length === 1 ? "obra" : "obras"} · mano de obra aprobada</span><strong>${fmtMoney(budget)}</strong></div>
+              <div class="client-total"><span>Cobrado de mano de obra</span><strong>${fmtMoney(paid)}</strong></div>
+              <div class="client-total"><span>Saldo de mano de obra</span><strong>${fmtMoney(due)}</strong></div>
             </div>
             <div class="client-works"><h3 class="client-works-title">Obras de ${safe(client.name)}</h3>
-              ${projects.length ? `<div class="table-wrap"><table><thead><tr><th>OBRA</th><th>ESTADO</th><th>MONTO</th><th>COBRADO</th><th>SALDO</th><th></th></tr></thead><tbody>${projects.map((project) => `<tr><td class="table-main">${safe(project.name)}</td><td>${statusBadge(project.status)}</td><td class="amount">${fmtMoney(project.budget)}</td><td class="amount">${fmtMoney(project.paid)}</td><td class="amount">${fmtMoney(balance(project))}</td><td><div class="table-actions"><button class="text-link" type="button" data-project-files="${project.id}">Archivos (${project.attachments?.length || 0})</button><button class="text-link" type="button" data-edit="${project.id}">Editar</button><button class="text-link btn-danger" type="button" data-delete="${project.id}">Eliminar</button></div></td></tr>`).join("")}</tbody></table></div>` : `<div class="card-hint">Todavía no hay obras vinculadas a este cliente.</div>`}
+              ${projects.length ? `<div class="table-wrap"><table><thead><tr><th>OBRA</th><th>ESTADO</th><th>MANO DE OBRA</th><th>COBRADO</th><th>SALDO</th><th>ACCIONES</th></tr></thead><tbody>${projects.map((project) => {
+                const projectBudgets = savedBudgets.filter((budget) => budget.clientId === client.id && budget.projectId === project.id);
+                const budgetLinks = projectBudgets.length
+                  ? projectBudgets.map((budget) => `<button class="text-link" type="button" data-open-client-budget="${safe(budget.id)}">Nº ${safe(budget.number || "Sin número")} · ${safe(budget.date ? fmtDate(budget.date) : "Sin fecha")} · ${fmtMoney(Number(budget.total) || 0)}</button>`).join("")
+                  : `<span class="card-hint">Sin presupuestos guardados</span>`;
+                return `<tr><td><div class="table-main">${safe(project.name)}</div><div class="client-budget-list">${budgetLinks}<button class="text-link" type="button" data-new-client-budget="${safe(client.id)}" data-budget-project="${safe(project.id)}">＋ Nuevo presupuesto</button></div></td><td>${statusBadge(project.status)}</td><td class="amount">${fmtMoney(project.budget)}</td><td class="amount">${fmtMoney(project.paid)}</td><td class="amount">${project.status === "Presupuestada" ? "No aprobado" : fmtMoney(balance(project))}</td><td><div class="table-actions"><button class="text-link" type="button" data-project-files="${safe(project.id)}">Archivos (${project.attachments?.length || 0})</button><button class="text-link" type="button" data-edit="${safe(project.id)}">Editar</button><button class="text-link btn-danger" type="button" data-delete="${safe(project.id)}">Eliminar</button></div></td></tr>`;
+              }).join("")}</tbody></table></div>` : `<div class="card-hint">Todavía no hay obras vinculadas a este cliente.</div>`}
             </div>
           </article>`;
         }).join("")}</div>`;
@@ -1555,7 +1936,7 @@
           const dateKey = `${cellYear}-${String(cellMonth + 1).padStart(2, "0")}-${String(dayNum).padStart(2, "0")}`;
           const events = state.projects.filter((p) => p.date === dateKey);
           const isToday = today.getFullYear() === cellYear && today.getMonth() === cellMonth && today.getDate() === dayNum;
-          cells.push(`<div class="calendar-cell${muted ? " muted" : ""}"><span class="calendar-num${isToday ? " today" : ""}">${dayNum}</span>${events.slice(0, 2).map((p) => `<div class="calendar-event${p.status === "Planificada" ? " planned" : ""}" title="${safe(p.name)}">${safe(p.name)}</div>`).join("")}${events.length > 2 ? `<div class="calendar-event">+${events.length - 2} más</div>` : ""}</div>`);
+          cells.push(`<div class="calendar-cell${muted ? " muted" : ""}"><span class="calendar-num${isToday ? " today" : ""}">${dayNum}</span>${events.slice(0, 2).map((p) => `<div class="calendar-event${p.status === "Presupuestada" ? " proposal" : p.status === "Planificada" ? " planned" : ""}" title="${safe(p.name)}">${safe(p.name)}</div>`).join("")}${events.length > 2 ? `<div class="calendar-event">+${events.length - 2} más</div>` : ""}</div>`);
         }
         return `${heading("Planificación", "Calendario de obras", "Consulta las fechas de inicio de todos tus proyectos.")}
           <section class="card"><div class="card-head"><div class="calendar-head"><button class="btn" type="button" data-month="-1" aria-label="Mes anterior">‹</button><div class="calendar-month">${monthTitle}</div><button class="btn" type="button" data-month="1" aria-label="Mes siguiente">›</button></div><button class="btn btn-quiet" type="button" data-month="today">Hoy</button></div>
@@ -1563,25 +1944,39 @@
       }
       function budgetsPage() {
         const projects = [...state.projects].sort((a, b) => b.budget - a.budget);
-        return `${heading("Control financiero", "Presupuestos", "Consulta el valor contratado y el avance de cobro de cada obra.")}
-          <section class="finance-summary"><div class="finance-box"><span>Presupuesto total</span><strong>${fmtMoney(total("budget"))}</strong></div><div class="finance-box"><span>Cobrado</span><strong>${fmtMoney(total("paid"))}</strong></div><div class="finance-box"><span>Saldo por cobrar</span><strong>${fmtMoney(total("budget") - total("paid"))}</strong></div></section>
-          <section class="materials-summary" aria-label="Resumen de materiales"><div class="finance-box"><span>Presupuesto de materiales</span><strong>${fmtMoney(total("materialsBudget"))}</strong></div><div class="finance-box"><span>Cobrado por materiales</span><strong>${fmtMoney(total("materialsPaid"))}</strong></div></section>
+        return `${heading("Control financiero", "Presupuestos", "Consulta por separado los montos aprobados y los presupuestos pendientes de aprobación.")}
+          <section class="finance-summary budgets-summary">
+            <div class="finance-box"><span>Presupuesto de mano de obra aprobado</span><strong>${fmtMoney(total("budget"))}</strong></div>
+            <div class="finance-box"><span>Presupuesto de mano de obra pendiente de aprobación</span><strong>${fmtMoney(proposedBudgetTotal())}</strong></div>
+            <div class="finance-box"><span>Presupuesto de materiales aprobado</span><strong>${fmtMoney(total("materialsBudget"))}</strong></div>
+            <div class="finance-box"><span>Presupuesto de materiales pendiente de aprobación</span><strong>${fmtMoney(proposedMaterialsBudgetTotal())}</strong></div>
+            <div class="finance-box"><span>Cobrado de obras aprobadas</span><strong>${fmtMoney(total("paid"))}</strong></div>
+            <div class="finance-box"><span>Cobrado por materiales aprobados</span><strong>${fmtMoney(total("materialsPaid"))}</strong></div>
+            <div class="finance-box"><span>Saldo aprobado por cobrar</span><strong>${fmtMoney(total("budget") - total("paid"))}</strong></div>
+          </section>
           <section class="card"><div class="card-head"><div><h2 class="card-title">Detalle por obra</h2><div class="card-hint">Los importes de materiales son un desglose de los totales generales.</div></div></div>
-          ${projects.length ? `<div class="table-wrap"><table><thead><tr><th>OBRA</th><th>ESTADO</th><th>PRESUPUESTO</th><th>COBRADO</th><th>PRESUP. MATERIALES</th><th>COBRADO MATERIALES</th><th>PROGRESO</th></tr></thead><tbody>${projects.map((p) => {
-            const percent = p.budget > 0 ? Math.min(100, Math.round(p.paid / p.budget * 100)) : 0;
-            return `<tr><td><div class="table-main">${safe(p.name)}</div><div class="table-sub">${safe(clientForProject(p)?.name || "Cliente pendiente")}</div></td><td>${statusBadge(p.status)}</td><td class="amount">${fmtMoney(p.budget)}</td><td class="amount">${fmtMoney(p.paid)}</td><td class="amount">${fmtMoney(p.materialsBudget)}</td><td class="amount">${fmtMoney(p.materialsPaid)}</td><td style="min-width:120px"><div class="goal-label"><span>${percent}%</span><span>${fmtMoney(balance(p))} pendiente</span></div><div class="progress"><span style="width:${percent}%"></span></div></td></tr>`;
+          ${projects.length ? `<div class="table-wrap"><table><thead><tr><th>OBRA</th><th>ESTADO</th><th>MANO DE OBRA</th><th>COBRADO</th><th>PRESUP. MATERIALES</th><th>COBRADO MATERIALES</th><th>PROGRESO</th></tr></thead><tbody>${projects.map((p) => {
+            const isProposal = p.status === "Presupuestada";
+            const percent = !isProposal && p.budget > 0 ? Math.min(100, Math.round(p.paid / p.budget * 100)) : 0;
+            const progressLabel = isProposal ? "Pendiente de aprobación" : `${percent}%`;
+            const dueLabel = isProposal ? "No incluido en cobros" : `${fmtMoney(balance(p))} pendiente`;
+            return `<tr><td><div class="table-main">${safe(p.name)}</div><div class="table-sub">${safe(clientForProject(p)?.name || "Cliente pendiente")}</div></td><td>${statusBadge(p.status)}</td><td class="amount">${fmtMoney(p.budget)}</td><td class="amount">${fmtMoney(p.paid)}</td><td class="amount">${fmtMoney(p.materialsBudget)}</td><td class="amount">${fmtMoney(p.materialsPaid)}</td><td style="min-width:150px"><div class="goal-label"><span>${progressLabel}</span><span>${dueLabel}</span></div><div class="progress"><span style="width:${percent}%"></span></div></td></tr>`;
           }).join("")}</tbody></table></div>` : `<div class="empty-state">Registra una obra para consultar sus presupuestos.</div>`}</section>`;
       }
       function paymentsPage() {
         const projects = [...state.projects].filter((p) => balance(p) > 0).sort((a, b) => b.date.localeCompare(a.date));
         const clientsWithBalance = new Set(projects.map((project) => project.clientId).filter(Boolean)).size;
         return `${heading("Seguimiento", "Cobros pendientes", "Lleva un control sencillo de los saldos por cobrar.")}
-          <section class="metrics">${metric("Saldo pendiente", fmtMoney(total("budget") - total("paid")), "en todas las obras registradas", "$")}${metric("Clientes con saldo", clientsWithBalance, "clientes con obras pendientes", "◷")}</section>
+          <section class="metrics">${metric("Saldo pendiente", fmtMoney(total("budget") - total("paid")), "solo de obras aprobadas", "$")}${metric("Clientes con saldo", clientsWithBalance, "clientes con obras aprobadas pendientes", "◷")}</section>
           <section class="card"><div class="card-head"><div><h2 class="card-title">Saldos por obra</h2><div class="card-hint">Edita una obra para registrar un abono recibido.</div></div></div>
           ${projects.length ? `<div class="table-wrap"><table><thead><tr><th>OBRA</th><th>CLIENTE</th><th>CONTRATADO</th><th>COBRADO</th><th>SALDO</th><th></th></tr></thead><tbody>${projects.map((p) => `<tr><td><div class="table-main">${safe(p.name)}</div><div class="table-sub">${fmtDate(p.date, { day: "numeric", month: "short", year: "numeric" })}</div></td><td>${safe(clientForProject(p)?.name || "Pendiente")}</td><td>${fmtMoney(p.budget)}</td><td>${fmtMoney(p.paid)}</td><td class="amount">${fmtMoney(balance(p))}</td><td><button class="text-link" type="button" data-edit="${p.id}">Registrar pago</button></td></tr>`).join("")}</tbody></table></div>` : `<div class="empty-state">No hay saldos pendientes. ¡Todo al día!</div>`}</section>`;
       }
       function financePage() {
         const budgets = total("budget"), paid = total("paid"), due = budgets - paid;
+        const staffPayments = state.employees.flatMap((employee) =>
+          employeePayments(employee).map((payment) => ({ employee, payment }))
+        ).sort((a, b) => b.payment.date.localeCompare(a.payment.date));
+        const staffPaymentsTotal = staffPayments.reduce((sum, item) => sum + (Number(item.payment.amount) || 0), 0);
         const months = [];
         const now = new Date();
         for (let i = 5; i >= 0; i--) {
@@ -1590,13 +1985,16 @@
             const d = parseDate(p.date);
             return d.getFullYear() === date.getFullYear() && d.getMonth() === date.getMonth();
           });
-          months.push({ label: new Intl.DateTimeFormat("es-EC", { month: "short" }).format(date).replace(".", ""), value: monthProjects.reduce((sum, p) => sum + Number(p.budget || 0), 0) });
+          months.push({ label: new Intl.DateTimeFormat("es-EC", { month: "short" }).format(date).replace(".", ""), value: total("budget", monthProjects) });
         }
         const maxValue = Math.max(1, ...months.map((m) => m.value));
-        return `${heading("Resumen financiero", "Finanzas", "Una vista general de los valores registrados en tus proyectos.")}
-          <div class="finance-summary"><div class="finance-box"><span>Valor contratado</span><strong>${fmtMoney(budgets)}</strong></div><div class="finance-box"><span>Total cobrado</span><strong>${fmtMoney(paid)}</strong></div><div class="finance-box"><span>Por cobrar</span><strong>${fmtMoney(due)}</strong></div></div>
-          <section class="materials-summary" aria-label="Resumen financiero de materiales"><div class="finance-box"><span>Presupuesto de materiales</span><strong>${fmtMoney(total("materialsBudget"))}</strong></div><div class="finance-box"><span>Cobrado por materiales</span><strong>${fmtMoney(total("materialsPaid"))}</strong></div></section>
-          <div class="stats-grid"><section class="card"><div class="card-head"><div><h2 class="card-title">Obras iniciadas</h2><div class="card-hint">Presupuestos de los últimos seis meses</div></div></div><div class="bar-chart" role="img" aria-label="Gráfico de presupuestos por mes">${months.map((m) => `<div class="bar-col"><div class="bar" title="${fmtMoney(m.value)}" style="height:${Math.max(4, Math.round(m.value / maxValue * 100))}%"></div><span class="bar-label">${safe(m.label)}</span></div>`).join("")}</div></section>
+        return `${heading("Resumen financiero", "Finanzas", "Una vista general de los valores registrados en tus proyectos y los pagos al personal.")}
+          <div class="finance-summary"><div class="finance-box"><span>Mano de obra aprobada</span><strong>${fmtMoney(budgets)}</strong></div><div class="finance-box"><span>Cobrado de obras aprobadas</span><strong>${fmtMoney(paid)}</strong></div><div class="finance-box"><span>Por cobrar de obras aprobadas</span><strong>${fmtMoney(due)}</strong></div></div>
+          <section class="materials-summary" aria-label="Resumen financiero de materiales"><div class="finance-box"><span>Presupuesto de materiales aprobado</span><strong>${fmtMoney(total("materialsBudget"))}</strong></div><div class="finance-box"><span>Cobrado por materiales aprobados</span><strong>${fmtMoney(total("materialsPaid"))}</strong></div></section>
+          <section class="materials-summary" aria-label="Resumen de pagos a empleados"><div class="finance-box"><span>Total pagado a empleados</span><strong>${fmtMoney(staffPaymentsTotal)}</strong></div><div class="finance-box"><span>Pagos registrados</span><strong>${staffPayments.length}</strong></div></section>
+          <section class="card"><div class="card-head"><div><h2 class="card-title">Pagos a empleados</h2><div class="card-hint">Historial de pagos registrados, separado de los saldos por cobrar de las obras.</div></div></div>
+          ${staffPayments.length ? `<div class="table-wrap"><table><thead><tr><th>FECHA</th><th>EMPLEADO</th><th>OBRA / PROYECTO</th><th>MONTO</th><th>MEDIO DE PAGO</th><th>DETALLE</th></tr></thead><tbody>${staffPayments.map(({ employee, payment }) => `<tr><td>${fmtDate(payment.date, { day: "numeric", month: "short", year: "numeric" })}</td><td><div class="table-main">${safe(employee.name)}</div></td><td>${safe(payment.projectId ? employeeProjectName(employee, payment.projectId) : "Sin obra asignada")}</td><td class="amount">${fmtMoney(payment.amount)}</td><td>${safe(payment.method || "Sin especificar")}</td><td>${safe(payment.note || "—")}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty-state">Todavía no hay pagos a empleados registrados. Agrégalos desde la sección Empleados.</div>`}</section>
+          <div class="stats-grid"><section class="card"><div class="card-head"><div><h2 class="card-title">Obras iniciadas</h2><div class="card-hint">Montos de mano de obra de los últimos seis meses</div></div></div><div class="bar-chart" role="img" aria-label="Gráfico de montos de mano de obra por mes">${months.map((m) => `<div class="bar-col"><div class="bar" title="${fmtMoney(m.value)}" style="height:${Math.max(4, Math.round(m.value / maxValue * 100))}%"></div><span class="bar-label">${safe(m.label)}</span></div>`).join("")}</div></section>
           <section class="card"><div class="card-head"><div><h2 class="card-title">Resumen de cartera</h2><div class="card-hint">Distribución de valores registrados</div></div></div>
           ${[["Cobrado", paid, budgets], ["Saldo pendiente", due, budgets]].map(([label, amount, base]) => `<div class="goal"><div class="goal-label"><strong>${label}</strong><span>${fmtMoney(amount)}</span></div><div class="progress"><span style="width:${base ? Math.min(100, amount / base * 100) : 0}%;background:${label === "Cobrado" ? "var(--green)" : "var(--gold)"}"></span></div></div>`).join("")}
           <p class="card-hint" style="line-height:1.6;margin-top:18px">Los valores se calculan a partir de los presupuestos y pagos que registres en cada obra.</p></section></div>`;
@@ -1611,19 +2009,21 @@
         const running = state.projects.filter((p) => p.status === "En ejecución").length;
         const done = state.projects.filter((p) => p.status === "Finalizada").length;
         const planned = state.projects.filter((p) => p.status === "Planificada").length;
+        const proposed = state.projects.filter((p) => p.status === "Presupuestada").length;
         const paused = state.projects.filter((p) => p.status === "Pausada").length;
-        const average = state.projects.length ? total("budget") / state.projects.length : 0;
+        const approvedCount = state.projects.length - proposed;
+        const average = approvedCount ? total("budget") / approvedCount : 0;
         const completion = total("budget") ? Math.round(total("paid") / total("budget") * 100) : 0;
-        const rows = [["En ejecución", running], ["Planificadas", planned], ["Pausadas", paused], ["Finalizadas", done]];
+        const rows = [["Presupuestadas", proposed], ["En ejecución", running], ["Planificadas", planned], ["Pausadas", paused], ["Finalizadas", done]];
         const max = Math.max(1, ...rows.map((row) => row[1]));
         return `${heading("Actividad", "Estadísticas", "Indicadores calculados a partir de las obras registradas.")}
-          <section class="metrics">${metric("Total de obras", state.projects.length, "proyectos registrados", "▤")}${metric("En ejecución", running, "obras en curso", "↗")}${metric("Presupuesto promedio", fmtMoney(average), "por obra registrada", "◫")}${metric("Cobro del total", `${completion}%`, "proporción del presupuesto cobrada", "✓")}</section>
+          <section class="metrics">${metric("Total de obras", state.projects.length, "incluye presupuestos pendientes", "▤")}${metric("En ejecución", running, "obras en curso", "↗")}${metric("Mano de obra promedio aprobada", fmtMoney(average), "por obra aprobada", "◫")}${metric("Cobro del total aprobado", `${completion}%`, "proporción del monto aprobado cobrada", "✓")}</section>
           <section class="card"><div class="card-head"><div><h2 class="card-title">Obras por estado</h2><div class="card-hint">Distribución de la cartera de proyectos</div></div></div>${rows.map(([label, value]) => `<div class="goal"><div class="goal-label"><strong>${label}</strong><span>${value} ${value === 1 ? "obra" : "obras"}</span></div><div class="progress"><span style="width:${Math.round(value / max * 100)}%"></span></div></div>`).join("")}</section>`;
       }
       function inventoryPage() {
         const units = ["kg", "L", "unidades"];
         const qtyFormat = new Intl.NumberFormat("es-EC", { maximumFractionDigits: 2 });
-        const unitPriceFormat = new Intl.NumberFormat("es-EC", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const unitPriceFormat = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", currencyDisplay: "code", minimumFractionDigits: 2, maximumFractionDigits: 2 });
         const action = `<button class="btn btn-primary" type="button" data-new-material>＋ Agregar material</button>`;
         const materials = [...state.inventory].sort((a, b) => a.name.localeCompare(b.name, "es"));
         const inventoryValue = state.inventory.reduce((sum, material) => sum + (Number(material.stock) || 0) * (Number(material.unitPrice) || 0), 0);
@@ -1644,8 +2044,99 @@
           <section class="card" style="margin-top:17px"><div class="card-head"><div><h2 class="card-title">Movimientos recientes</h2><div class="card-hint">Historial de entradas y salidas registradas</div></div></div>
           ${movements.length ? `<div class="table-wrap"><table><thead><tr><th>FECHA</th><th>MATERIAL</th><th>MOVIMIENTO</th><th>CANTIDAD</th><th>DETALLE</th></tr></thead><tbody>${movements.map(({ material, ...movement }) => `<tr><td>${fmtDate(movement.date, { day: "numeric", month: "short", year: "numeric" })}</td><td class="table-main">${safe(material.name)}</td><td>${movement.type === "entrada" ? "Entrada" : "Salida"}</td><td class="amount">${movement.type === "entrada" ? "+" : "−"}${qtyFormat.format(Number(movement.quantity) || 0)} ${safe(material.unit)}</td><td>${safe(movement.note || "—")}</td></tr>`).join("")}</tbody></table></div>` : `<div class="empty-state">Aquí aparecerá el historial cuando registres movimientos.</div>`}</section>`;
       }
+      function updateClientBudgetProjectOptions(clientId, selectedProjectId = "") {
+        const select = content.querySelector("#client-budget-project");
+        if (!select) return;
+        const projects = state.projects.filter((project) => project.clientId === clientId);
+        const placeholder = clientId
+          ? (projects.length ? "Selecciona una obra..." : "Este cliente no tiene obras")
+          : "Selecciona un cliente primero";
+        select.innerHTML = `<option value="">${placeholder}</option>${projects.map((project) =>
+          `<option value="${safe(project.id)}">${safe(project.name)}</option>`
+        ).join("")}`;
+        select.value = projects.some((project) => project.id === selectedProjectId) ? selectedProjectId : "";
+        select.disabled = projects.length === 0;
+      }
+      function startClientBudget(clientId, projectId) {
+        const client = state.clients.find((item) => item.id === clientId);
+        const project = state.projects.find((item) => item.id === projectId && item.clientId === clientId);
+        if (!client || !project) {
+          notify("No se encontró el cliente o la obra seleccionados.");
+          return;
+        }
+        const currentDraft = state.documents.clientBudget;
+        const hasUnsavedContent = currentDraft && !currentDraft.savedBudgetId && (
+          String(currentDraft.number || "") !== "0001 - 00001"
+          || String(currentDraft.customer || "").trim()
+          || String(currentDraft.address || "").trim()
+          || String(currentDraft.deposit || "").trim()
+          || String(currentDraft.detailText || "").trim()
+          || (Array.isArray(currentDraft.items) && currentDraft.items.some((item) =>
+            String(item.quantity || "") !== "0" || String(item.description || "").trim() || String(item.amount || "") !== "0"
+          ))
+        );
+        if (hasUnsavedContent && !window.confirm("Hay un presupuesto sin guardar. Si continúas, lo reemplazarás. ¿Crear uno nuevo?")) return;
+        state.documents.clientBudget = {
+          number: "0001 - 00001",
+          date: day(0),
+          customer: client.name,
+          address: project.location || "",
+          cash: false,
+          installments: false,
+          total: "0.00",
+          deposit: "",
+          items: [],
+          detailText: "",
+          detailHtml: "",
+          clientId,
+          projectId,
+          savedBudgetId: ""
+        };
+        persist();
+        setPage("client-budget");
+      }
+      function saveClientBudgetToClient() {
+        const clientId = content.querySelector("#client-budget-client")?.value || "";
+        const projectId = content.querySelector("#client-budget-project")?.value || "";
+        const client = state.clients.find((item) => item.id === clientId);
+        const project = state.projects.find((item) => item.id === projectId && item.clientId === clientId);
+        if (!client) {
+          notify("Selecciona el cliente del presupuesto.");
+          return;
+        }
+        if (!project) {
+          notify("Selecciona una obra que pertenezca a ese cliente.");
+          return;
+        }
+        saveDocumentDraft("client-budget");
+        const draft = state.documents.clientBudget;
+        const budgetId = draft.savedBudgetId || crypto.randomUUID();
+        const { savedBudgetId, ...budgetData } = draft;
+        const record = { ...budgetData, id: budgetId, clientId, projectId };
+        const existingIndex = state.documents.clientBudgets.findIndex((budget) => budget.id === budgetId);
+        if (existingIndex >= 0) state.documents.clientBudgets[existingIndex] = record;
+        else state.documents.clientBudgets.push(record);
+        state.documents.clientBudget = { ...draft, clientId, projectId, savedBudgetId: budgetId };
+        persist();
+        render();
+        notify(existingIndex >= 0 ? "Presupuesto actualizado en la ficha del cliente." : "Presupuesto guardado en la ficha del cliente y su obra.");
+      }
+      function openClientBudget(budgetId) {
+        const record = state.documents.clientBudgets.find((budget) => budget.id === budgetId);
+        if (!record) {
+          notify("No se encontró el presupuesto guardado.");
+          return;
+        }
+        const { id, ...budget } = record;
+        state.documents.clientBudget = { ...budget, savedBudgetId: id };
+        setPage("client-budget");
+      }
       function clientBudgetPage() {
         const draft = state.documents.clientBudget || {};
+        const clients = [...state.clients].sort((a, b) => Number(a.number) - Number(b.number) || a.name.localeCompare(b.name, "es"));
+        const selectedClientId = draft.clientId || "";
+        const clientProjects = state.projects.filter((project) => project.clientId === selectedClientId);
+        const selectedProjectId = clientProjects.some((project) => project.id === draft.projectId) ? draft.projectId : "";
         const items = Array.isArray(draft.items) ? draft.items : [];
         const detailText = draft.detailText ?? (Array.isArray(draft.detailItems)
           ? draft.detailItems.map((item) => [item.quantity, item.item, item.description].filter(Boolean).join(" - ")).filter(Boolean).join("\n")
@@ -1662,6 +2153,22 @@
           </tr>`;
         }).join("");
         return `${heading("Documentos", "Presupuesto cliente", "Completa, calcula e imprime el presupuesto para tu cliente.")}
+          <section class="card client-budget-assignment" aria-label="Asignar presupuesto a cliente y obra">
+            <div class="card-head"><div><h2 class="card-title">Guardar en cliente y obra</h2><div class="card-hint">El presupuesto aparecerá en la ficha del cliente, dentro de la obra elegida.</div></div></div>
+            <div class="client-budget-assignment-fields">
+              <label for="client-budget-client">Cliente
+                <select class="select" id="client-budget-client"><option value="">Selecciona un cliente...</option>${clients.map((client) =>
+                  `<option value="${safe(client.id)}"${client.id === selectedClientId ? " selected" : ""}>${safe(client.number)} · ${safe(client.name)}</option>`
+                ).join("")}</select>
+              </label>
+              <label for="client-budget-project">Obra
+                <select class="select" id="client-budget-project"${clientProjects.length ? "" : " disabled"}><option value="">${selectedClientId ? (clientProjects.length ? "Selecciona una obra..." : "Este cliente no tiene obras") : "Selecciona un cliente primero"}</option>${clientProjects.map((project) =>
+                  `<option value="${safe(project.id)}"${project.id === selectedProjectId ? " selected" : ""}>${safe(project.name)}</option>`
+                ).join("")}</select>
+              </label>
+            </div>
+            <button class="btn btn-primary" type="button" data-save-client-budget>${draft.savedBudgetId ? "Guardar cambios" : "Guardar presupuesto en cliente y obra"}</button>
+          </section>
           <section class="client-budget-sheet" aria-label="Presupuesto para cliente">
             <header class="budget-header">
               <div class="budget-logo">
@@ -1688,12 +2195,12 @@
                 </div>
                 <div class="budget-items">
                   <table>
-                    <thead><tr><th style="width:8%">CANT.</th><th style="width:60%">DESCRIPCION</th><th style="width:32%">IMPORTE</th></tr></thead>
+                    <thead><tr><th style="width:8%">CANT.</th><th style="width:60%">DESCRIPCION</th><th style="width:32%">IMPORTE (ARS)</th></tr></thead>
                     <tbody id="itemsBody">${itemRows}</tbody>
-                    <tfoot><tr><td colspan="2" class="right-align"><strong>Total:</strong></td><td><output id="total" aria-label="Total">${safe(draft.total || "0.00")}</output></td></tr></tfoot>
+                    <tfoot><tr><td colspan="2" class="right-align"><strong>Total (ARS):</strong></td><td><output id="total" aria-label="Total en ARS">${safe(draft.total || "0.00")}</output></td></tr></tfoot>
                   </table>
                 </div>
-                <div class="budget-footer"><label for="valorDeclarado">Señado $</label><input type="number" id="valorDeclarado" value="${safe(draft.deposit || "")}" style="width:150px"></div>
+                <div class="budget-footer"><label for="valorDeclarado">Señado (ARS)</label><input type="number" id="valorDeclarado" value="${safe(draft.deposit || "")}" style="width:150px"></div>
                 <p class="budget-payment-note">En caso de aprobar el presupuesto, para iniciar el trabajo se solicita el dinero de los materiales en su totalidad y la mano de obra será abonada al momento de finalizar el trabajo.</p>
                 <div class="budget-actions">
                   <button type="button" data-budget-calculate>Calcular Total</button>
@@ -1914,7 +2421,7 @@
                 <p class="cut-note">Puedes cambiar estos porcentajes en la sección “Materiales y precios”.</p>
               </div>
               <div class="cut-fields labor-choice-fields" data-cut-labor-fixed${laborMode !== "fixed" ? " hidden" : ""}>
-                <label>Monto de mano de obra ($)<input class="field" type="number" min="0" step="any" data-cut-field="labor-amount" value="${safe(draft.laborAmount ?? "")}" placeholder="0.00"></label>
+                <label>Monto de mano de obra (ARS)<input class="field" type="number" min="0" step="any" data-cut-field="labor-amount" value="${safe(draft.laborAmount ?? "")}" placeholder="0.00"></label>
               </div>
             </div>
             <div class="cut-bottom">
@@ -2466,7 +2973,7 @@
         columns.forEach((x) => drawLine(firstPage, x, tableTop, x, tableBottom));
         firstPage.push(pdfText("CANT.", 49, tableTop - 15, 9, true));
         firstPage.push(pdfText("DESCRIPCION", 100, tableTop - 15, 9, true));
-        firstPage.push(pdfText("IMPORTE", 478, tableTop - 15, 9, true));
+        firstPage.push(pdfText("IMPORTE ARS", 478, tableTop - 15, 9, true));
         const rows = [...sheet.querySelectorAll("#itemsBody tr")];
         let total = 0;
         rows.forEach((row, index) => {
@@ -2478,13 +2985,13 @@
           total += amount;
           firstPage.push(pdfText(quantity, 50, y - 15, 9));
           firstPage.push(pdfText(description.slice(0, 55), 98, y - 15, 9));
-          const amountText = amount.toFixed(2);
+          const amountText = clientBudgetAmountFormat.format(amount);
           firstPage.push(pdfText(amountText, 544 - amountText.length * 5, y - 15, 9));
         });
-        const totalText = `Total: ${total.toFixed(2)}`;
+        const totalText = `Total ARS: ${clientBudgetAmountFormat.format(total)}`;
         const totalFontSize = Math.min(11, 511 / (totalText.length * 0.6));
         firstPage.push(pdfText(totalText, 553 - totalText.length * totalFontSize * 0.6, tableBottom - 24, totalFontSize, true));
-        firstPage.push(pdfText(`Senado $: ${sheet.querySelector("#valorDeclarado").value || ""}`, 42, tableBottom - 48, 10));
+        firstPage.push(pdfText(`Senado ARS: ${sheet.querySelector("#valorDeclarado").value || ""}`, 42, tableBottom - 48, 10));
         firstPage.push(pdfText("En caso de aprobar el presupuesto, para iniciar el trabajo se solicita el dinero", 42, tableBottom - 75, 9));
         firstPage.push(pdfText("de los materiales en su totalidad y la mano de obra sera abonada al momento de finalizar el trabajo.", 42, tableBottom - 88, 9));
 
@@ -2709,9 +3216,9 @@
           </section>`;
       }
       function settingsPage() {
-        return `${heading("Preferencias", "Configuración", "Administra tu cuenta sincronizada y los respaldos.") }
+        return `        ${heading("Preferencias", "Configuración", "Administra tu cuenta sincronizada y los respaldos.") }
           <section class="card">
-            <div class="card-head"><div><h2 class="card-title">Respaldo de datos</h2><div class="card-hint">Descarga o restaura los registros. Los archivos adjuntos permanecen en el almacenamiento privado de la nube.</div></div></div>
+            <div class="card-head"><div><h2 class="card-title">Respaldo de datos</h2><div class="card-hint">Descarga o restaura los registros. Los archivos adjuntos y fotos de empleados permanecen en el almacenamiento privado de la nube.</div></div></div>
             <div class="toolbar-left">
               <button class="btn btn-primary" type="button" data-export-backup>Descargar respaldo</button>
               <button class="btn" type="button" data-import-backup>Restaurar respaldo</button>
@@ -2734,8 +3241,9 @@
       function render() {
         renderNav();
         document.getElementById("breadcrumb").textContent = navItems.find(([id]) => id === currentPage)?.[1] || "Panel";
-        const pages = { dashboard, projects: projectsPage, clients: clientsPage, calendar: calendarPage, budgets: budgetsPage, "client-budget": clientBudgetPage, payments: paymentsPage, finance: financePage, notes: notesPage, stats: statsPage, inventory: inventoryPage, "materials-list": materialsListPage, "cut-calculator": cutCalculatorPage, "material-prices": materialPricesPage, "cut-optimizer": cutOptimizerPage, settings: settingsPage };
+        const pages = { dashboard, projects: projectsPage, clients: clientsPage, employees: employeesPage, providers: providersPage, calendar: calendarPage, budgets: budgetsPage, "client-budget": clientBudgetPage, payments: paymentsPage, finance: financePage, notes: notesPage, stats: statsPage, inventory: inventoryPage, "materials-list": materialsListPage, "cut-calculator": cutCalculatorPage, "material-prices": materialPricesPage, "cut-optimizer": cutOptimizerPage, settings: settingsPage };
         content.innerHTML = pages[currentPage]();
+        if (currentPage === "employees") loadEmployeePhotos();
         if (currentPage === "cut-calculator") updateCutCalculator();
         if (currentPage === "material-prices") updatePriceRows();
       }
@@ -2747,7 +3255,7 @@
         const laborRates = state.documents.laborRates;
         sheet.querySelector("[data-cut-labor-percentage]").hidden = laborMode !== "percentage";
         sheet.querySelector("[data-cut-labor-fixed]").hidden = laborMode !== "fixed";
-        const money = new Intl.NumberFormat("es-EC", { style: "currency", currency: "USD", minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        const money = new Intl.NumberFormat("es-AR", { style: "currency", currency: "ARS", currencyDisplay: "code", minimumFractionDigits: 2, maximumFractionDigits: 2 });
         const amountFormat = new Intl.NumberFormat("es-EC", { minimumFractionDigits: 0, maximumFractionDigits: 3 });
         const readNumber = (input) => {
           const value = input.value.trim();
@@ -2981,6 +3489,50 @@
         if (error) throw error;
         return { id, name: file.name, size: file.size, storagePath };
       }
+      async function uploadEmployeePhoto(employeeId, file) {
+        if (!cloudUser || !cloudReady) throw new Error("Inicia sesión para guardar fotos de empleados en la nube.");
+        const id = crypto.randomUUID();
+        const storedName = file.name.replace(/[\\/\u0000-\u001f]/g, "_");
+        const storagePath = `${cloudUser.id}/employees/${employeeId}/${id}-${storedName}`;
+        const { error } = await supabaseClient.storage.from(SUPABASE_BUCKET).upload(storagePath, file, {
+          cacheControl: "3600",
+          contentType: file.type,
+          upsert: false
+        });
+        if (error) throw error;
+        return storagePath;
+      }
+      async function loadEmployeePhoto(image) {
+        const employee = state.employees.find((item) => item.id === image.dataset.employeePhoto);
+        if (!employee?.photoPath || !cloudUser || !supabaseClient) return;
+        try {
+          const { data, error } = await supabaseClient.storage.from(SUPABASE_BUCKET)
+            .createSignedUrl(employee.photoPath, 3600);
+          if (error) throw error;
+          if (!image.isConnected || image.dataset.employeePhoto !== employee.id) return;
+          image.src = data.signedUrl;
+          image.hidden = false;
+          if (image.nextElementSibling) image.nextElementSibling.hidden = true;
+        } catch (error) {
+          console.error(`No se pudo cargar la foto del empleado "${employee.name}":`, error);
+          if (image.isConnected && image.nextElementSibling) {
+            image.nextElementSibling.textContent = "No se pudo cargar la foto";
+            image.nextElementSibling.hidden = false;
+          }
+        }
+      }
+      function loadEmployeePhotos() {
+        content.querySelectorAll("img[data-employee-photo]").forEach((image) => {
+          image.addEventListener("error", () => {
+            image.hidden = true;
+            if (image.nextElementSibling) {
+              image.nextElementSibling.textContent = "Foto no disponible";
+              image.nextElementSibling.hidden = false;
+            }
+          }, { once: true });
+          loadEmployeePhoto(image);
+        });
+      }
       async function downloadProjectFile(projectId, fileId) {
         const project = state.projects.find((item) => item.id === projectId);
         const file = project?.attachments?.find((item) => item.id === fileId);
@@ -3020,6 +3572,113 @@
         clientForm.elements.email.value = client?.email || "";
         document.getElementById("client-dialog-title").textContent = client ? "Editar cliente" : "Registrar cliente";
         clientDialog.showModal();
+      }
+      function openProvider(provider) {
+        providerForm.reset();
+        providerForm.elements.id.value = provider?.id || "";
+        providerForm.elements.name.value = provider?.name || "";
+        providerForm.elements.service.value = provider?.service || "";
+        providerForm.elements.contactName.value = provider?.contactName || "";
+        providerForm.elements.phone.value = provider?.phone || "";
+        providerForm.elements.email.value = provider?.email || "";
+        providerForm.elements.city.value = provider?.city || "";
+        providerForm.elements.address.value = provider?.address || "";
+        providerForm.elements.notes.value = provider?.notes || "";
+        document.getElementById("provider-dialog-title").textContent = provider ? "Editar proveedor" : "Registrar proveedor";
+        providerDialog.showModal();
+      }
+      function resetEmployeePhotoPreview(employee) {
+        if (employeePhotoPreviewUrl) URL.revokeObjectURL(employeePhotoPreviewUrl);
+        employeePhotoPreviewUrl = "";
+        employeePhotoPreview.removeAttribute("src");
+        employeePhotoPreview.hidden = true;
+        employeePhotoPreview.dataset.employeePhoto = employee?.id || "";
+        employeePhotoFallback.textContent = employee?.photoPath ? "Cargando foto..." : "Sin foto seleccionada";
+        employeePhotoFallback.hidden = false;
+        employeeForm.querySelector("[data-clear-employee-photo]").hidden = !employee?.photoPath;
+        if (employee?.photoPath) loadEmployeePhoto(employeePhotoPreview);
+      }
+      function openEmployee(employee) {
+        employeeForm.reset();
+        employeeForm.elements.id.value = employee?.id || "";
+        employeeForm.elements.name.value = employee?.name || "";
+        employeeForm.elements.dni.value = employee?.dni || "";
+        employeeForm.elements.age.value = employee?.age || "";
+        employeeForm.elements.phone.value = employee?.phone || "";
+        employeeForm.elements.email.value = employee?.email || "";
+        employeeForm.elements.city.value = employee?.city || "";
+        employeeForm.elements.sex.value = employee?.sex || "";
+        employeeForm.elements.paymentAccount.value = employee?.paymentAccount || "";
+        employeeForm.elements.address.value = employee?.address || "";
+        employeeForm.elements.occupation.value = employee?.occupation || "";
+        employeeForm.elements.emergencyContact.value = employee?.emergencyContact || "";
+        employeeForm.elements.status.value = employee?.status || "Activo";
+        employeeForm.elements.notes.value = employee?.notes || "";
+        employeeForm.elements.removePhoto.value = "";
+        document.getElementById("employee-dialog-title").textContent = employee ? "Editar empleado" : "Registrar empleado";
+        resetEmployeePhotoPreview(employee);
+        employeeDialog.showModal();
+      }
+      function populateEmployeeProjectSelect(select, allowUnassigned) {
+        const projects = [...state.projects].sort((a, b) => a.name.localeCompare(b.name, "es"));
+        select.innerHTML = `${allowUnassigned ? '<option value="">Sin obra asignada</option>' : '<option value="">Selecciona una obra</option>'}${projects.map((project) => `<option value="${safe(project.id)}">${safe(project.name)}</option>`).join("")}`;
+      }
+      function openEmployeePayment(employeeId) {
+        const employee = state.employees.find((item) => item.id === employeeId);
+        if (!employee) { notify("No se encontró el empleado."); return; }
+        employeePaymentForm.reset();
+        employeePaymentForm.elements.employeeId.value = employee.id;
+        populateEmployeeProjectSelect(employeePaymentForm.elements.projectId, true);
+        employeePaymentForm.elements.date.value = day(0);
+        document.getElementById("employee-payment-account-info").value = employee.paymentAccount || "No hay alias o CBU cargado en la ficha.";
+        document.getElementById("employee-payment-dialog-title").textContent = `Pago · ${employee.name}`;
+        employeePaymentDialog.showModal();
+      }
+      function openEmployeeAssignment(employeeId) {
+        const employee = state.employees.find((item) => item.id === employeeId);
+        if (!employee) { notify("No se encontró el empleado."); return; }
+        if (!state.projects.length) { notify("Registra primero una obra para asignar el trabajo."); return; }
+        employeeAssignmentForm.reset();
+        employeeAssignmentForm.elements.employeeId.value = employee.id;
+        populateEmployeeProjectSelect(employeeAssignmentForm.elements.projectId, false);
+        employeeAssignmentForm.elements.startDate.value = day(0);
+        document.getElementById("employee-assignment-dialog-title").textContent = `Obra trabajada · ${employee.name}`;
+        employeeAssignmentDialog.showModal();
+      }
+      async function deleteEmployee(employeeId) {
+        const employee = state.employees.find((item) => item.id === employeeId);
+        if (!employee || !window.confirm(`¿Eliminar a “${employee.name}” y todo su historial de pagos y obras? Esta acción no se puede deshacer.`)) return;
+        if (employee.photoPath && (!cloudUser || !cloudReady)) {
+          notify("Conéctate para eliminar un empleado que tiene una foto guardada en la nube.");
+          return;
+        }
+        const previousEmployees = state.employees;
+        state.employees = state.employees.filter((item) => item.id !== employeeId);
+        if (!persist()) {
+          state.employees = previousEmployees;
+          notify("No se pudo guardar la eliminación del empleado.");
+          return;
+        }
+        if (employee.photoPath) {
+          if (cloudWriteInFlight) await cloudWriteQueue.catch(() => {});
+          if (!(await flushCloudSave())) {
+            state.employees = previousEmployees;
+            persist();
+            notify("No se eliminó el empleado porque no se pudo sincronizar. Revisa la conexión.");
+            return;
+          }
+          try {
+            const { error } = await supabaseClient.storage.from(SUPABASE_BUCKET).remove([employee.photoPath]);
+            if (error) throw error;
+          } catch (error) {
+            console.error("El empleado se eliminó, pero no se pudo borrar su foto de Supabase Storage:", error);
+            render();
+            notify("Empleado eliminado; no se pudo borrar su foto de la nube.");
+            return;
+          }
+        }
+        render();
+        notify("Empleado eliminado.");
       }
       function filterProjects() {
         const query = (document.getElementById("project-search")?.value || "").trim().toLocaleLowerCase("es");
@@ -3068,6 +3727,59 @@
       content.addEventListener("click", async (event) => {
         const target = event.target.closest("button");
         if (!target) return;
+        if (target.hasAttribute("data-new-provider")) { openProvider(); return; }
+        if (target.dataset.editProvider) {
+          const provider = state.providers.find((item) => item.id === target.dataset.editProvider);
+          if (provider) openProvider(provider);
+          return;
+        }
+        if (target.dataset.deleteProvider) {
+          const provider = state.providers.find((item) => item.id === target.dataset.deleteProvider);
+          if (provider && window.confirm(`¿Eliminar al proveedor “${provider.name}”? Esta acción no se puede deshacer.`)) {
+            state.providers = state.providers.filter((item) => item.id !== provider.id);
+            persist(); render(); notify("Proveedor eliminado.");
+          }
+          return;
+        }
+        if (target.hasAttribute("data-new-employee")) { openEmployee(); return; }
+        if (target.dataset.editEmployee) {
+          const employee = state.employees.find((item) => item.id === target.dataset.editEmployee);
+          if (employee) openEmployee(employee);
+          return;
+        }
+        if (target.dataset.employeeAddPayment) { openEmployeePayment(target.dataset.employeeAddPayment); return; }
+        if (target.dataset.employeeAddAssignment) { openEmployeeAssignment(target.dataset.employeeAddAssignment); return; }
+        if (target.dataset.deleteEmployee) { await deleteEmployee(target.dataset.deleteEmployee); return; }
+        if (target.dataset.deleteEmployeePayment) {
+          const employee = state.employees.find((item) => item.id === target.dataset.employeeId);
+          const payment = employee && employeePayments(employee).find((item) => item.id === target.dataset.deleteEmployeePayment);
+          if (employee && payment && window.confirm("¿Eliminar este pago del historial del empleado?")) {
+            employee.payments = employeePayments(employee).filter((item) => item.id !== payment.id);
+            persist(); render(); notify("Pago eliminado.");
+          }
+          return;
+        }
+        if (target.dataset.deleteEmployeeAssignment) {
+          const employee = state.employees.find((item) => item.id === target.dataset.employeeId);
+          const assignment = employee && employeeAssignments(employee).find((item) => item.id === target.dataset.deleteEmployeeAssignment);
+          if (employee && assignment && window.confirm("¿Eliminar esta obra del historial de trabajo del empleado?")) {
+            employee.assignments = employeeAssignments(employee).filter((item) => item.id !== assignment.id);
+            persist(); render(); notify("Obra trabajada eliminada.");
+          }
+          return;
+        }
+        if (target.hasAttribute("data-save-client-budget")) {
+          saveClientBudgetToClient();
+          return;
+        }
+        if (target.hasAttribute("data-open-client-budget")) {
+          openClientBudget(target.dataset.openClientBudget);
+          return;
+        }
+        if (target.hasAttribute("data-new-client-budget")) {
+          startClientBudget(target.dataset.newClientBudget, target.dataset.budgetProject);
+          return;
+        }
         if (target.hasAttribute("data-project-files")) {
           openProjectFiles(target.dataset.projectFiles);
           return;
@@ -3229,13 +3941,28 @@
         }
         if (target.dataset.delete) {
           const project = state.projects.find((item) => item.id === target.dataset.delete);
-          if (project && window.confirm(`¿Eliminar la obra “${project.name}”? Esta acción no se puede deshacer.`)) {
+          const linkedBudgets = project
+            ? state.documents.clientBudgets.filter((budget) => budget.projectId === project.id)
+            : [];
+          const deleteMessage = linkedBudgets.length
+            ? `¿Eliminar la obra “${project.name}” junto con sus ${linkedBudgets.length} ${linkedBudgets.length === 1 ? "presupuesto guardado" : "presupuestos guardados"}? Esta acción no se puede deshacer.`
+            : `¿Eliminar la obra “${project?.name || ""}”? Esta acción no se puede deshacer.`;
+          if (project && window.confirm(deleteMessage)) {
             const previousProjects = state.projects;
+            const previousClientBudgets = state.documents.clientBudgets;
+            const previousClientBudgetDraft = state.documents.clientBudget;
             state.projects = state.projects.filter((item) => item.id !== project.id);
+            state.documents.clientBudgets = state.documents.clientBudgets.filter((budget) => budget.projectId !== project.id);
+            const deletedBudgetIds = new Set(linkedBudgets.map((budget) => budget.id));
+            if (previousClientBudgetDraft?.savedBudgetId && deletedBudgetIds.has(previousClientBudgetDraft.savedBudgetId)) {
+              state.documents.clientBudget = { ...previousClientBudgetDraft, projectId: "", savedBudgetId: "" };
+            }
             persist();
             if (cloudWriteInFlight) await cloudWriteQueue.catch(() => {});
             if (!(await flushCloudSave())) {
               state.projects = previousProjects;
+              state.documents.clientBudgets = previousClientBudgets;
+              state.documents.clientBudget = previousClientBudgetDraft;
               persist();
               notify("No se eliminó la obra porque no se pudo sincronizar. Revisa tu conexión.");
               return;
@@ -3302,6 +4029,15 @@
         if (event.target.closest(".price-list")) saveDocumentDraft("material-prices");
       });
       content.addEventListener("change", (event) => {
+        if (event.target.id === "client-budget-client") {
+          updateClientBudgetProjectOptions(event.target.value);
+          saveDocumentDraft("client-budget");
+          return;
+        }
+        if (event.target.id === "client-budget-project") {
+          saveDocumentDraft("client-budget");
+          return;
+        }
         if (event.target.id === "budget-detail-images") {
           const files = [...event.target.files];
           event.target.value = "";
@@ -3557,6 +4293,223 @@
         clientDialog.close();
         render();
         notify(index >= 0 ? "Cliente actualizado." : "Cliente registrado.");
+      });
+      providerForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const data = new FormData(providerForm);
+        const id = String(data.get("id") || "");
+        const name = String(data.get("name") || "").trim();
+        if (!name) { notify("Escribe el nombre del proveedor o empresa."); return; }
+        const provider = {
+          id: id || crypto.randomUUID(),
+          name,
+          service: String(data.get("service") || "").trim(),
+          contactName: String(data.get("contactName") || "").trim(),
+          phone: String(data.get("phone") || "").trim(),
+          email: String(data.get("email") || "").trim(),
+          city: String(data.get("city") || "").trim(),
+          address: String(data.get("address") || "").trim(),
+          notes: String(data.get("notes") || "").trim()
+        };
+        const index = state.providers.findIndex((item) => item.id === id);
+        if (index >= 0) state.providers[index] = provider;
+        else state.providers.push(provider);
+        persist();
+        providerDialog.close();
+        render();
+        notify(index >= 0 ? "Proveedor actualizado." : "Proveedor registrado.");
+      });
+      employeeForm.elements.photo.addEventListener("change", (event) => {
+        const file = event.currentTarget.files[0];
+        if (!file) return;
+        if (!employeePhotoTypes.has(file.type) || file.size > 5 * 1024 * 1024) {
+          event.currentTarget.value = "";
+          notify("Elige una imagen compatible de hasta 5 MB.");
+          return;
+        }
+        employeeForm.elements.removePhoto.value = "";
+        if (employeePhotoPreviewUrl) URL.revokeObjectURL(employeePhotoPreviewUrl);
+        employeePhotoPreviewUrl = URL.createObjectURL(file);
+        employeePhotoPreview.dataset.employeePhoto = "";
+        employeePhotoPreview.src = employeePhotoPreviewUrl;
+        employeePhotoPreview.hidden = false;
+        employeePhotoFallback.hidden = true;
+        employeeForm.querySelector("[data-clear-employee-photo]").hidden = false;
+      });
+      employeeForm.querySelector("[data-clear-employee-photo]").addEventListener("click", () => {
+        employeeForm.elements.photo.value = "";
+        employeeForm.elements.removePhoto.value = "true";
+        resetEmployeePhotoPreview(null);
+      });
+      employeeForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const data = new FormData(employeeForm);
+        const id = String(data.get("id") || crypto.randomUUID());
+        const name = String(data.get("name") || "").trim();
+        const dni = String(data.get("dni") || "").trim();
+        const ageText = String(data.get("age") || "").trim();
+        const age = ageText ? Number(ageText) : "";
+        const existing = state.employees.find((employee) => employee.id === id);
+        const photoFile = employeeForm.elements.photo.files[0] || null;
+        const removePhoto = data.get("removePhoto") === "true";
+        const dniKey = dni.toLocaleUpperCase("es").replace(/[.\s-]/g, "");
+        if (!name) { notify("Escribe el nombre del empleado."); return; }
+        if (age !== "" && (!Number.isInteger(age) || age < 0 || age > 120)) {
+          notify("Ingresa una edad válida entre 0 y 120 años.");
+          return;
+        }
+        if (dniKey && state.employees.some((employee) =>
+          employee.id !== id && String(employee.dni || "").toLocaleUpperCase("es").replace(/[.\s-]/g, "") === dniKey
+        )) {
+          notify("Ese DNI ya está registrado en otro empleado.");
+          return;
+        }
+        if (photoFile && (!employeePhotoTypes.has(photoFile.type) || photoFile.size > 5 * 1024 * 1024)) {
+          notify("Elige una imagen compatible de hasta 5 MB.");
+          return;
+        }
+        if ((photoFile || (removePhoto && existing?.photoPath)) && (!cloudUser || !cloudReady)) {
+          notify("Conéctate a la nube para guardar o quitar la foto del empleado.");
+          return;
+        }
+        let uploadedPhotoPath = "";
+        if (photoFile) {
+          try {
+            uploadedPhotoPath = await uploadEmployeePhoto(id, photoFile);
+          } catch (error) {
+            console.error("No se pudo subir la foto del empleado:", error);
+            notify(error.message || "No se pudo guardar la foto del empleado.");
+            return;
+          }
+        }
+        const employee = {
+          ...(existing || {}),
+          id,
+          name,
+          dni,
+          age: age === "" ? "" : String(age),
+          phone: String(data.get("phone") || "").trim(),
+          email: String(data.get("email") || "").trim(),
+          city: String(data.get("city") || "").trim(),
+          sex: String(data.get("sex") || ""),
+          paymentAccount: String(data.get("paymentAccount") || "").trim(),
+          address: String(data.get("address") || "").trim(),
+          occupation: String(data.get("occupation") || "").trim(),
+          emergencyContact: String(data.get("emergencyContact") || "").trim(),
+          status: String(data.get("status") || "Activo"),
+          notes: String(data.get("notes") || "").trim(),
+          photoPath: uploadedPhotoPath || (removePhoto ? "" : existing?.photoPath || ""),
+          photoName: photoFile?.name || (removePhoto ? "" : existing?.photoName || ""),
+          assignments: employeeAssignments(existing || {}),
+          payments: employeePayments(existing || {})
+        };
+        const previousEmployees = state.employees;
+        const index = state.employees.findIndex((item) => item.id === id);
+        state.employees = [...state.employees];
+        if (index >= 0) state.employees[index] = employee;
+        else state.employees.push(employee);
+        if (!persist()) {
+          state.employees = previousEmployees;
+          if (uploadedPhotoPath) {
+            try {
+              const { error } = await supabaseClient.storage.from(SUPABASE_BUCKET).remove([uploadedPhotoPath]);
+              if (error) throw error;
+            } catch (error) {
+              console.error("No se pudo quitar la foto subida al fallar el guardado del empleado:", error);
+            }
+          }
+          notify("No se pudo guardar el empleado.");
+          return;
+        }
+        if (photoFile || (removePhoto && existing?.photoPath)) {
+          if (cloudWriteInFlight) await cloudWriteQueue.catch(() => {});
+          if (!(await flushCloudSave())) {
+            state.employees = previousEmployees;
+            persist();
+            if (uploadedPhotoPath) {
+              try {
+                const { error } = await supabaseClient.storage.from(SUPABASE_BUCKET).remove([uploadedPhotoPath]);
+                if (error) throw error;
+              } catch (error) {
+                console.error("No se pudo quitar la foto subida al fallar la sincronización del empleado:", error);
+              }
+            }
+            notify("No se guardó el cambio porque no se pudo sincronizar. Revisa la conexión.");
+            return;
+          }
+        }
+        const previousPhotoPath = existing?.photoPath;
+        let photoCleanupFailed = false;
+        if (previousPhotoPath && previousPhotoPath !== employee.photoPath) {
+          try {
+            const { error } = await supabaseClient.storage.from(SUPABASE_BUCKET).remove([previousPhotoPath]);
+            if (error) throw error;
+          } catch (error) {
+            photoCleanupFailed = true;
+            console.error("El empleado se guardó, pero no se pudo borrar su foto anterior:", error);
+          }
+        }
+        resetEmployeePhotoPreview(null);
+        employeeDialog.close();
+        render();
+        notify(photoCleanupFailed
+          ? "Empleado guardado; no se pudo borrar su foto anterior de la nube."
+          : index >= 0 ? "Empleado actualizado." : "Empleado registrado.");
+      });
+      employeePaymentForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const data = new FormData(employeePaymentForm);
+        const employee = state.employees.find((item) => item.id === data.get("employeeId"));
+        const amount = Number(data.get("amount"));
+        const date = String(data.get("date") || "");
+        const method = String(data.get("method") || "");
+        const projectId = String(data.get("projectId") || "");
+        const project = state.projects.find((item) => item.id === projectId);
+        if (!employee) { notify("No se encontró el empleado."); return; }
+        if (!Number.isFinite(amount) || amount <= 0 || !date || !method) {
+          notify("Ingresa una fecha, un monto válido y el medio de pago.");
+          return;
+        }
+        if (projectId && !project) { notify("Selecciona una obra válida."); return; }
+        employee.payments = employeePayments(employee);
+        employee.payments.push({
+          id: crypto.randomUUID(),
+          date,
+          amount,
+          method,
+          projectId,
+          projectName: project?.name || "",
+          note: String(data.get("note") || "").trim()
+        });
+        persist();
+        employeePaymentDialog.close();
+        render();
+        notify("Pago registrado.");
+      });
+      employeeAssignmentForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const data = new FormData(employeeAssignmentForm);
+        const employee = state.employees.find((item) => item.id === data.get("employeeId"));
+        const projectId = String(data.get("projectId") || "");
+        const project = state.projects.find((item) => item.id === projectId);
+        const startDate = String(data.get("startDate") || "");
+        const endDate = String(data.get("endDate") || "");
+        if (!employee) { notify("No se encontró el empleado."); return; }
+        if (!project || !startDate) { notify("Selecciona una obra e ingresa la fecha de inicio."); return; }
+        if (endDate && endDate < startDate) { notify("La fecha “Hasta” no puede ser anterior a “Desde”."); return; }
+        employee.assignments = employeeAssignments(employee);
+        employee.assignments.push({
+          id: crypto.randomUUID(),
+          projectId,
+          projectName: project.name,
+          startDate,
+          endDate,
+          note: String(data.get("note") || "").trim()
+        });
+        persist();
+        employeeAssignmentDialog.close();
+        render();
+        notify("Obra trabajada registrada.");
       });
       projectForm.addEventListener("submit", (event) => {
         event.preventDefault();
