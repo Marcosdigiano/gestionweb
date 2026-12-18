@@ -677,9 +677,9 @@
       <div><h2 id="project-files-title">Archivos de la obra</h2><p>Se guardan en la nube y se mantienen separados por obra.</p></div>
       <button class="close-btn" type="button" aria-label="Cerrar" data-close>×</button>
     </div>
-    <input id="project-files-input" type="file" accept=".xls,.xlsx,.xlsm,.csv,.doc,.docx,.jpg,.jpeg,.png,.gif,.webp,.bmp,.heic,image/jpeg,image/png,image/gif,image/webp,image/bmp" multiple hidden>
+    <input id="project-files-input" type="file" accept=".pdf,.xls,.xlsx,.xlsm,.csv,.doc,.docx,.jpg,.jpeg,.png,.gif,.webp,.bmp,.heic,application/pdf,image/jpeg,image/png,image/gif,image/webp,image/bmp" multiple hidden>
     <div class="project-attachment-list">
-      <div class="toolbar-left"><button class="btn btn-primary" type="button" data-add-project-files>＋ Agregar archivos</button><span class="card-hint">Excel, Word o fotos · máximo 10 MB por archivo</span></div>
+      <div class="toolbar-left"><button class="btn btn-primary" type="button" data-add-project-files>＋ Agregar archivos</button><span class="card-hint">PDF, Excel, Word o fotos · sin límite de tamaño configurado</span></div>
       <div id="project-files-list"></div>
       <div class="dialog-actions"><button class="btn" type="button" data-close>Listo</button></div>
     </div>
@@ -4430,17 +4430,13 @@
         projectFilesInput.value = "";
         if (!project || !selectedFiles.length) return;
         if (!cloudReady || !cloudUser) { notify("Inicia sesión antes de agregar archivos."); return; }
-        const allowedFileName = /\.(xls|xlsx|xlsm|csv|doc|docx|jpe?g|png|gif|webp|bmp|heic)$/i;
+        const allowedFileName = /\.(pdf|xls|xlsx|xlsm|csv|doc|docx|jpe?g|png|gif|webp|bmp|heic)$/i;
         const previousAttachments = Array.isArray(project.attachments) ? [...project.attachments] : [];
         const uploadedPaths = [];
         let added = 0;
         for (const file of selectedFiles) {
           if (!allowedFileName.test(file.name)) {
-            notify(`“${file.name}” no es un archivo Excel, Word o una foto admitida.`);
-            continue;
-          }
-          if (file.size > 10 * 1024 * 1024) {
-            notify(`“${file.name}” supera el límite de 10 MB.`);
+            notify(`“${file.name}” no es un PDF, archivo Excel, Word o una foto admitida.`);
             continue;
           }
           try {

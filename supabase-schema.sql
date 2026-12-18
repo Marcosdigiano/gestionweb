@@ -46,7 +46,7 @@
     with check (auth.uid() = user_id);
 
   insert into storage.buckets (id, name, public, file_size_limit)
-  values ('bambino-project-files', 'bambino-project-files', false, 10485760)
+  values ('bambino-project-files', 'bambino-project-files', false, null)
   on conflict (id) do update
     set public = false,
         file_size_limit = excluded.file_size_limit;
